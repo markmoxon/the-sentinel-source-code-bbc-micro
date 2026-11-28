@@ -70,7 +70,8 @@
 \       Type: Workspace
 \    Address: &0000 to &008F
 \   Category: Workspaces
-\    Summary: Mainly temporary variables that are used a lot
+\    Summary: Lots of important variables are stored in the zero page workspace
+\             as it is quicker and more space-efficient to access memory here
 \
 \ ******************************************************************************
 
