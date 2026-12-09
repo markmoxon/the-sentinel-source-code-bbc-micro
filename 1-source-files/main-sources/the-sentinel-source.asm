@@ -5282,7 +5282,7 @@
 
  LDX #2                 \ Print text token 2: Background colour blue, print
  JSR PrintTextToken     \ "SECRET ENTRY CODE?" at (64, 768), switch to text
-                        \ cursor, move text cursor to (2, 27)
+                        \ cursor, move text cursor to (3, 27)
 
  LDA #8                 \ Read an eight-digit number from the keyboard into the
  JSR ReadNumber         \ input buffer, showing the key presses on-screen and
@@ -6702,8 +6702,8 @@
 
 .UpdateEnemyTimers
 
- LDA updateTimer        \ If updateTimer is non-zero, jump to time3 to skip
- BNE time3              \ updating the enemy timers and run down the update
+ LDA updateTimer        \ If updateTimer is non-zero, jump to time4 to skip
+ BNE time4              \ updating the enemy timers and run down the update
                         \ timer
 
                         \ If we get here then updateTimer is zero, so we
@@ -6759,9 +6759,11 @@
  LDA #2                 \ Set updateTimer = 2 so it loops back to the start to
  STA updateTimer        \ count through 2, 1, 0 again
 
+.time3
+
  RTS                    \ Return from the subroutine
 
-.time3
+.time4
 
  DEC updateTimer        \ Decrement the update timer
 
@@ -8830,6 +8832,7 @@
                         \ outside of these eight blocks), so set scannerBlock
                         \ to 8 so we can use it to count through the character
                         \ blocks as we draw the scanner
+
 .scan2
 
                         \ Each character block contains one pixel row at the top
@@ -14788,8 +14791,8 @@
                         \ screen
 
  LDA ditherObjectSights \ If bit 7 of ditherObjectSights is clear then we are
- BPL updo2              \ not configured to remove the sights before updating
-                        \ the object on-screen, so jump to updo2 to skip the
+ BPL updo3              \ not configured to remove the sights before updating
+                        \ the object on-screen, so jump to updo3 to skip the
                         \ following
 
  SEI                    \ Disable interrupts to ensure that the screen doesn't
@@ -14802,7 +14805,7 @@
 
  CLI                    \ Re-enable interrupts
 
-.updo2
+.updo3
 
  LDX viewingObject      \ Set X to the viewing object
 
@@ -14871,8 +14874,8 @@
                         \ will be a black screen with stars
 
  BIT drawLandscape      \ If bit 7 of drawLandscape is clear then we need to
- BPL updo3              \ draw both the object and the surrounding landscape, so
-                        \ jump to updo3 to do this
+ BPL updo4              \ draw both the object and the surrounding landscape, so
+                        \ jump to updo4 to do this
 
                         \ If bit 7 of drawLandscape is set then we are showing
                         \ the game over screen, so we just need to draw the
@@ -14882,15 +14885,15 @@
  LDY currentObject      \ Draw the current object into the screen buffer
  JSR DrawObject
 
- JMP updo4              \ Jump to updo4 to skip the following instruction and
+ JMP updo5              \ Jump to updo5 to skip the following instruction and
                         \ move on to updating the screen
 
-.updo3
+.updo4
 
  JSR DrawLandscapeView  \ Draw the object into the screen buffer, as part of the
                         \ landscape view
 
-.updo4
+.updo5
 
                         \ By this point we have drawn the updated object into
                         \ the screen buffer, so we now need to copy the results
@@ -14946,11 +14949,11 @@
  ADC U
 
  CMP #&80               \ If the high byte in A >= &80 then the new address is
- BCC updo5              \ past the end of screen memory, so subtract &20 from
+ BCC updo6              \ past the end of screen memory, so subtract &20 from
  SBC #&20               \ the high byte so the address wraps around within the
                         \ range of screen memory between &6000 and &8000
 
-.updo5
+.updo6
 
  STA objScreenAddr+1    \ Store the high byte of the result, so we now have:
                         \
@@ -14962,12 +14965,12 @@
                         \ top-left corner of the object's position on-screen
 
  BIT ditherObjectSights \ If bit 6 of ditherObjectSights is clear then we do not
- BVC updo7              \ draw the object on-screen with a dithered effect, so
-                        \ jump to updo7 to skip the following and move straight
+ BVC updo8              \ draw the object on-screen with a dithered effect, so
+                        \ jump to updo8 to skip the following and move straight
                         \ on to drawing the whole object to the screen
 
  BIT sentinelHasWon     \ If bit 7 of sentinelHasWon is clear then the Sentinel
- BPL updo6              \ has not won the game, so skip the following to leave
+ BPL updo7              \ has not won the game, so skip the following to leave
                         \ ditherOuterLoop set to 25, which is the correct amount
                         \ of time to spend dithering when updating objects on
                         \ landscape during gameplay
@@ -14979,22 +14982,22 @@
                         \ for 40 outer loops rather than 25, where each inner
                         \ loop dithers 255 pixels to the screen
 
-.updo6
+.updo7
 
  JSR DitherScreenBuffer \ Dither the contents of the screen buffer onto the
                         \ screen
                         \
                         \ Note that this process does not update the entire
-                        \ object on-screen, so we will need to do that at updo7
+                        \ object on-screen, so we will need to do that at updo8
                         \ below once we have finished dithering
 
  LDA sentinelHasWon     \ If bit 7 of sentinelHasWon is set then the Sentinel
- BMI updo11             \ has won the game and we are therefore drawing the game
+ BMI updo12             \ has won the game and we are therefore drawing the game
                         \ over screen and we don't want to draw the victorious
-                        \ enemy completely, so jump to updo11 to skip the part
+                        \ enemy completely, so jump to updo12 to skip the part
                         \ where the object is fully drawn on-screen
 
-.updo7
+.updo8
 
                         \ By this point we have either finished dithering the
                         \ updated object onto the screen (if dithering was
@@ -15031,11 +15034,11 @@
                         \ whole object (or as many as we can fit into the column
                         \ buffer, at least)
 
- JMP updo10             \ We are now ready to copy the configured number of
+ JMP updo11             \ We are now ready to copy the configured number of
                         \ character columns from the screen buffer to the
-                        \ screen, so jump into the following loop at updo10
+                        \ screen, so jump into the following loop at updo11
 
-.updo8
+.updo9
 
                         \ We have updated an on-screen character column, so now
                         \ we move to the next character column to the right
@@ -15049,11 +15052,11 @@
  ADC #0
 
  CMP #&80               \ If the high byte in A >= &80 then the new address is
- BCC updo9              \ past the end of screen memory, so subtract &20 from
+ BCC updo10             \ past the end of screen memory, so subtract &20 from
  SBC #&20               \ the high byte so the address wraps around within the
                         \ range of screen memory between &6000 and &8000
 
-.updo9
+.updo10
 
  STA objScreenAddr+1    \ Store the high byte of the result, so we now have:
                         \
@@ -15067,7 +15070,7 @@
                         \
                         \ with the address wrapped around as required
 
-.updo10
+.updo11
 
                         \ This is where we enter the screen-updating loop
 
@@ -15088,10 +15091,10 @@
  DEC loopCounter        \ Decrement the loop counter to move on to the next
                         \ character column in the updated object
 
- BNE updo8              \ Loop back to keep drawing character columns from the
+ BNE updo9              \ Loop back to keep drawing character columns from the
                         \ screen buffer until we have drawn them all
 
-.updo11
+.updo12
 
                         \ We now need to check whether we have updated the whole
                         \ object on-screen
@@ -15117,8 +15120,8 @@
                         \ contains the number of character columns that we still
                         \ have to draw
 
- BEQ updo12             \ If A = 0 then we have drawn the whole object, so jump
-                        \ to updo12 to finish off
+ BEQ updo13             \ If A = 0 then we have drawn the whole object, so jump
+                        \ to updo13 to finish off
 
                         \ If we get here then A is non-zero so we still have
                         \ more of the object to update on-screen, so we update
@@ -15138,17 +15141,17 @@
                         \ loops, where each inner loop dithers 255 pixels to the
                         \ screen
 
- JMP updo2              \ Jump back to updo2 to update the second part of the
+ JMP updo3              \ Jump back to updo3 to update the second part of the
                         \ on-screen object
 
-.updo12
+.updo13
 
  LSR doNotDrawSights    \ Clear bit 7 of doNotDrawSights so the DrawSights
                         \ routine is enabled once again
 
  LDA sightsAreVisible   \ If bit 7 of sightsAreVisible is clear then the sights
- BPL updo13             \ are not currently being shown on-screen, so jump to
-                        \ updo13 to skip the following
+ BPL updo14             \ are not currently being shown on-screen, so jump to
+                        \ updo14 to skip the following
 
  SEI                    \ Disable interrupts to ensure that the screen doesn't
                         \ scroll while we are drawing the sights, as that could
@@ -15160,7 +15163,7 @@
 
  CLI                    \ Re-enable interrupts
 
-.updo13
+.updo14
 
  JMP updo1              \ We have finished updating the object, so jump to updo1
                         \ to reset the various dither-related variables and
@@ -16456,8 +16459,11 @@
 .colourPixels
 
  EQUB %00000000         \ Four pixels of colour 0
+
  EQUB %00001111         \ Four pixels of colour 1
+
  EQUB %11110000         \ Four pixels of colour 2
+
  EQUB %11111111         \ Four pixels of colour 3
 
 \ ******************************************************************************
@@ -16497,7 +16503,7 @@
 \       Name: leftPixels
 \       Type: Variable
 \   Category: Graphics
-\    Summary: Pixel byte with all the pixels to the right of position X + 1 set,
+\    Summary: Pixel byte with all the pixels to the left of position X + 1 set,
 \             to give the complementary pixel byte to pixelsToRight
 \
 \ ******************************************************************************
@@ -24742,7 +24748,7 @@
                         \ polygon
 
  CPX #&CA               \ If we are going to be stepping along the x-axis with a
- BEQ tred20             \ DEX instruction (opcode &DA), jump to tred20 so we can
+ BEQ tred20             \ DEX instruction (opcode &CA), jump to tred20 so we can
                         \ modify the instruction at tred23 to BCC tred25
 
  BNE tred21             \ Otherwise we are going to be stepping along the x-axis
@@ -24756,7 +24762,7 @@
                         \ polygon
 
  CPX #&CA               \ If we are going to be stepping along the x-axis with a
- BEQ tred21             \ DEX instruction (opcode &DA), jump to tred21 so we can
+ BEQ tred21             \ DEX instruction (opcode &CA), jump to tred21 so we can
                         \ modify the instruction at tred23 to BCC tred24
 
 .tred20
@@ -28279,7 +28285,7 @@
                         \ is updated irrespective of whether the scanner is
                         \ currently enabled in-game)
 
- JSR FlushSoundBuffers  \ Flush all four sound channel buffers
+ JSR FlushSoundBuffers  \ Flush all the sound channel buffers
 
 .paws1
 
@@ -28419,7 +28425,7 @@
 \       Name: FlushSoundBuffers
 \       Type: Subroutine
 \   Category: Sound
-\    Summary: Flush all four sound channel buffers
+\    Summary: Flush all the sound channel buffers
 \
 \ ******************************************************************************
 
@@ -28653,7 +28659,7 @@
                         \
                         \   * The player has pressed the quit game key
 
- JSR FlushSoundBuffers  \ Flush all four sound channel buffers
+ JSR FlushSoundBuffers  \ Flush all the sound channel buffers
 
  LDA quitGame           \ If bit 7 of quitGame is clear then the player has not
  BPL game1              \ pressed function key f1 to quit the game, so jump to
@@ -29114,7 +29120,7 @@
 \       Type: Variable
 \   Category: Graphics
 \    Summary: A table for converting a pixel number in the range 0 to 3 into a
-\             screen mode 5 bit mask with that pixel's bits clear and others set
+\             screen bit mask with that pixel's bits clear and others set
 \
 \ ******************************************************************************
 
@@ -29128,10 +29134,25 @@
 
  EQUB %11101110         \ Pixel bit mask with all pixels set except pixel 3
 
- EQUB %10001000         \ These bytes appear to be unused
- EQUB %01000100
- EQUB %00100010
- EQUB %00010001
+\ ******************************************************************************
+\
+\       Name: setPixelMask
+\       Type: Variable
+\   Category: Graphics
+\    Summary: A table for converting a pixel number in the range 0 to 3 into a
+\             screen bit mask with that pixel's bits set and others clear
+\
+\ ******************************************************************************
+
+.setPixelMask
+
+ EQUB %10001000         \ Pixel bit mask with all pixels clear except pixel 0
+
+ EQUB %01000100         \ Pixel bit mask with all pixels clear except pixel 1
+
+ EQUB %00100010         \ Pixel bit mask with all pixels clear except pixel 2
+
+ EQUB %00010001         \ Pixel bit mask with all pixels clear except pixel 3
 
 \ ******************************************************************************
 \
@@ -31873,7 +31894,7 @@
  EQUB LO(screenBufferRow22)
  EQUB LO(screenBufferRow23)
 
- EQUB LO(screenBufferRow23 + 320)   \ This part of the screen buffer is unused
+ EQUB LO(screenBufferRow23 + 320)   \ This table entry is unused
 
 \ ******************************************************************************
 \
@@ -31952,7 +31973,7 @@
  EQUB HI(screenBufferRow22)
  EQUB HI(screenBufferRow23)
 
- EQUB HI(screenBufferRow23 + 320)   \ This part of the screen buffer is unused
+ EQUB HI(screenBufferRow23 + 320)   \ This table entry is unused
 
 \ ******************************************************************************
 \
@@ -37928,7 +37949,7 @@
                         \ graphics cursor and set the background colour to
                         \ colour 0 (blue)
 
- EQUB 200 + 12          \ Text token 12: Move graphics cursor to (64, 100)
+ EQUB 200 + 12          \ Text token 12: Move the graphics cursor to (64, 100)
 
  EQUB 200 + 17          \ Text token 17: Print "PRESS ANY KEY"
 
@@ -37951,7 +37972,7 @@
 
 .token1
 
- EQUB 200 + 12          \ Text token 12: Move graphics cursor to (64, 100)
+ EQUB 200 + 12          \ Text token 12: Move the graphics cursor to (64, 100)
 
  EQUB 200 + 15          \ Text token 15: Print five spaces
 
@@ -37981,7 +38002,7 @@
 \       Type: Variable
 \   Category: Text
 \    Summary: Text token 2: Background colour blue, print "SECRET ENTRY CODE?"
-\             at (64, 768), switch to text cursor, move text cursor to (2, 27)
+\             at (64, 768), switch to text cursor, move text cursor to (3, 27)
 \  Deep dive: Text tokens
 \
 \ ******************************************************************************
@@ -38004,7 +38025,7 @@
 
  EQUB 31, 3, 27         \ VDU 31, 3, 27
                         \
-                        \ Move the text cursor to (2, 27)
+                        \ Move the text cursor to (3, 27)
 
  EQUB &FF               \ End of token
 
@@ -38111,7 +38132,7 @@
 
 .token6
 
- EQUB 200 + 12          \ Text token 12: Move graphics cursor to (64, 100)
+ EQUB 200 + 12          \ Text token 12: Move the graphics cursor to (64, 100)
 
  EQUB 200 + 17          \ Text token 17: Print "PRESS ANY KEY"
 
@@ -38131,7 +38152,8 @@
 
  EQUB 25, 4             \ VDU 25, 4, 64; 768;
  EQUW 64                \
- EQUW 768               \ Move graphics cursor to absolute position (64, 768)
+ EQUW 768               \ Move the graphics cursor to absolute position
+                        \ (64, 768)
 
  EQUB &FF               \ End of token
 
@@ -38149,7 +38171,8 @@
 
  EQUB 25, 4             \ VDU 25, 4, 192; 704;
  EQUW 192               \
- EQUW 704               \ Move graphics cursor to absolute position (192, 704)
+ EQUW 704               \ Move the graphics cursor to absolute position
+                        \ (192, 704)
 
  EQUB &FF               \ End of token
 
@@ -38167,7 +38190,8 @@
 
  EQUB 25, 4             \ VDU 25, 4, 192; 64;
  EQUW 192               \
- EQUW 64                \ Move graphics cursor to absolute position (192, 64)
+ EQUW 64                \ Move the graphics cursor to absolute position
+                        \ (192, 64)
 
  EQUB &FF               \ End of token
 
@@ -38224,7 +38248,7 @@
 \       Name: token12
 \       Type: Variable
 \   Category: Text
-\    Summary: Text token 12: Move graphics cursor to (64, 100)
+\    Summary: Text token 12: Move the graphics cursor to (64, 100)
 \  Deep dive: Text tokens
 \
 \ ******************************************************************************
@@ -38233,7 +38257,8 @@
 
  EQUB 25, 4             \ VDU 25, 4, 64; 160;
  EQUW 64                \
- EQUW 160               \ Move graphics cursor to absolute position (64, 100)
+ EQUW 160               \ Move the graphics cursor to absolute position
+                        \ (64, 100)
 
  EQUB &FF               \ End of token
 
@@ -38698,8 +38723,9 @@
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
- EQUB &00, &00, &00, &00, &00, &00, &00, &00
- EQUB &00, &00, &00, &00, &00, &00, &00, &00
+
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00    \ These bytes appear to be
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00    \ unused
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
@@ -38785,7 +38811,9 @@
  ORG &5A00              \
                         \ During the landscape generation process, it is used
                         \ for storing tile data that can be discarded once the
-                        \ landscape is generated
+                        \ landscape is generated (this is stored in stripData,
+                        \ tilesAtAltitude, maxAltitude, xTileMaxAltitude and
+                        \ zTileMaxAltitude)
                         \
                         \ During gameplay it is used to store the xPolygonLeft
                         \ and xPolygonRight tables
@@ -40586,8 +40614,8 @@
                         \ converts A into a number with the same range of
                         \ non-zero bits as bufferWidthBytes
 
- CMP bufferWidthBytes   \ If A < bufferWidthBytes then jump to dith4 to skip the
- BCC dith4              \ next instruction
+ CMP bufferWidthBytes   \ If A < bufferWidthBytes then jump to dith5 to skip the
+ BCC dith5              \ next instruction
 
  SBC bufferWidthBytes   \ Subtract bufferWidthBytes from A to bring it into the
                         \ range 0 to bufferWidthBytes (which works because we
@@ -40597,7 +40625,7 @@
                         \ The subtraction works because we just passed through a
                         \ BCC, so we know the C flag is set
 
-.dith4
+.dith5
 
  STA pixelByteToDither  \ Set pixelByteToDither to the result in A, which is a
                         \ valid pixel byte number within the range of the pixel
@@ -40668,11 +40696,11 @@
  ADC fromAddr+1
 
  CMP #&80               \ If the high byte in A >= &80 then the new address is
- BCC dith5              \ past the end of screen memory, so subtract &20 from
+ BCC dith6              \ past the end of screen memory, so subtract &20 from
  SBC #&20               \ the high byte so the address wraps around within the
                         \ range of screen memory between &6000 and &8000
 
-.dith5
+.dith6
 
  STA toAddr+1           \ Store the high byte of the result, so we now have:
                         \
@@ -40703,8 +40731,8 @@
  STA fromAddr+1
 
  CMP #&53               \ If the result of the addition is less than &5300, then
- BCC dith6              \ we have not reached the end of row 15 in the screen
-                        \ buffer, so jump to dith6 to skip the following
+ BCC dith7              \ we have not reached the end of row 15 in the screen
+                        \ buffer, so jump to dith7 to skip the following
 
  LDA fromAddr           \ Set fromAddr(1 0) = fromAddr(1 0) - &1360
  SEC                    \
@@ -40722,7 +40750,7 @@
                         \ need to subtract &5300 - &3FA0 = &1360 from the
                         \ address to perform the wraparound
 
-.dith6
+.dith7
 
  LDA ditherRandom       \ Set X to bits 6 and 7 of ditherRandom, shifted into
  ASL A                  \ bits 0 and 1 to create a random number in the range
@@ -40762,30 +40790,30 @@
                         \ the pixel from the screen buffer on-screen
 
  BIT doNotDitherObject  \ If bit 7 of doNotDitherObject is set then the dithered
- BMI dith8              \ effect has been disabled (while we focus on processing
-                        \ an action key), so jump to dith8 to return from the
+ BMI dith10             \ effect has been disabled (while we focus on processing
+                        \ an action key), so jump to dith10 to return from the
                         \ subroutine without doing any more dithering
 
  DEC ditherInnerLoop    \ Decrement the inner loop counter
 
- BNE dith7              \ If we have not yet finished the inner loop, jump to
-                        \ dith7 to loop back to dither another pixel onto the
-                        \ screen, until we have done all 255 pixels in the
-                        \ inner loop
+ BNE dith9              \ If we have not yet finished the inner loop, jump to
+                        \ dith9 to loop back to dither another pixel onto the
+                        \ screen, until we have done all the pixels in the inner
+                        \ loop
 
  JSR ProcessSound       \ Process any sounds or music that are being made in the
                         \ background
 
  DEC ditherOuterLoop    \ Decrement the outer loop counter
 
- BEQ dith8              \ If we have finished the outer loop, jump to dith8 to
+ BEQ dith10             \ If we have finished the outer loop, jump to dith10 to
                         \ return from the subroutine
 
-.dith7
+.dith9
 
  JMP dith3              \ Loop back to dither another pixel onto the screen
 
-.dith8
+.dith10
 
  RTS                    \ Return from the subroutine
 
@@ -40824,7 +40852,7 @@
  PHA                    \ Store the argument in A on the stack, so we can fetch
                         \ it later
 
- JSR FlushSoundBuffers  \ Flush all four sound channel buffers
+ JSR FlushSoundBuffers  \ Flush all the sound channel buffers
 
  JSR ClearIconsScanner  \ Clear the energy icon and scanner row at the top of
                         \ the screen

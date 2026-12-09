@@ -3644,8 +3644,9 @@
      1300   10 F3      BPL &12F5
      1302   A9 02      LDA #&02
      1304   8D 50 0C   STA &0C50
-     1307   60         RTS
 .time3
+     1307   60         RTS
+.time4
      1308   CE 50 0C   DEC &0C50
      130B   60         RTS
 .ResetScreenAddress
@@ -5416,7 +5417,7 @@
      1F93   78         SEI
      1F94   20 A7 3A   JSR &3AA7
      1F97   58         CLI
-.updo2
+.updo3
      1F98   A6 6E      LDX &6E
      1F9A   AD 62 0C   LDA &0C62
      1F9D   8D 95 20   STA &2095
@@ -5440,9 +5441,9 @@
      1FCA   A4 01      LDY &01
      1FCC   20 33 5D   JSR &5D33
      1FCF   4C D5 1F   JMP &1FD5
-.updo3
-     1FD2   20 24 26   JSR &2624
 .updo4
+     1FD2   20 24 26   JSR &2624
+.updo5
      1FD5   A0 00      LDY #&00
      1FD7   20 FB 38   JSR &38FB
      1FDA   A6 6E      LDX &6E
@@ -5467,7 +5468,7 @@
      2002   C9 80      CMP #&80
      2004   90 02      BCC &2008
      2006   E9 20      SBC #&20
-.updo5
+.updo6
      2008   8D 93 20   STA &2093
      200B   2C 6D 0C   BIT &0C6D
      200E   50 12      BVC &2022
@@ -5475,11 +5476,11 @@
      2013   10 05      BPL &201A
      2015   A9 28      LDA #&28
      2017   8D 94 20   STA &2094
-.updo6
+.updo7
      201A   20 5F 5E   JSR &5E5F
      201D   AD 4E 0C   LDA &0C4E
      2020   30 3F      BMI &2061
-.updo7
+.updo8
      2022   78         SEI
      2023   20 A7 3A   JSR &3AA7
      2026   38         SEC
@@ -5492,7 +5493,7 @@
      2035   AD 69 0C   LDA &0C69
      2038   85 15      STA &15
      203A   4C 58 20   JMP &2058
-.updo8
+.updo9
      203D   AD 92 20   LDA &2092
      2040   18         CLC
      2041   69 08      ADC #&08
@@ -5503,15 +5504,15 @@
      204D   C9 80      CMP #&80
      204F   90 02      BCC &2053
      2051   E9 20      SBC #&20
-.updo9
+.updo10
      2053   8D 93 20   STA &2093
      2056   85 65      STA &65
-.updo10
+.updo11
      2058   A4 08      LDY &08
      205A   20 32 38   JSR &3832
      205D   C6 15      DEC &15
      205F   D0 DC      BNE &203D
-.updo11
+.updo12
      2061   AD 62 0C   LDA &0C62
      2064   18         CLC
      2065   6D 69 0C   ADC &0C69
@@ -5524,14 +5525,14 @@
      2077   8D 69 0C   STA &0C69
      207A   8D 94 20   STA &2094
      207D   4C 98 1F   JMP &1F98
-.updo12
+.updo13
      2080   4E D7 0C   LSR &0CD7
      2083   AD 5F 0C   LDA &0C5F
      2086   10 05      BPL &208D
      2088   78         SEI
      2089   20 D9 39   JSR &39D9
      208C   58         CLI
-.updo13
+.updo14
      208D   4C 78 1F   JMP &1F78
 .screenBufferAddr
      2090   00 00
@@ -8835,6 +8836,7 @@
      36C0   BB
      36C1   DD
      36C2   EE
+.setPixelMask
      36C3   88
      36C4   44
      36C5   22
@@ -18720,7 +18722,7 @@
      5E90   CD D3 0C   CMP &0CD3
      5E93   90 03      BCC &5E98
      5E95   ED D3 0C   SBC &0CD3
-.dith4
+.dith5
      5E98   8D CD 0C   STA &0CCD
      5E9B   AD D0 0C   LDA &0CD0
      5E9E   29 1F      AND #&1F
@@ -18755,7 +18757,7 @@
      5ED3   C9 80      CMP #&80
      5ED5   90 02      BCC &5ED9
      5ED7   E9 20      SBC #&20
-.dith5
+.dith6
      5ED9   85 65      STA &65
      5EDB   A5 63      LDA &63
      5EDD   18         CLC
@@ -18770,7 +18772,7 @@
      5EED   A5 63      LDA &63
      5EEF   E9 13      SBC #&13
      5EF1   85 63      STA &63
-.dith6
+.dith7
      5EF3   AD D0 0C   LDA &0CD0
      5EF6   0A         ASL A
      5EF7   2A         ROL A
@@ -18792,9 +18794,9 @@
      5F18   20 5A 35   JSR &355A
      5F1B   CE 94 20   DEC &2094
      5F1E   F0 03      BEQ &5F23
-.dith7
+.dith9
      5F20   4C 7E 5E   JMP &5E7E
-.dith8
+.dith10
      5F23   60         RTS
 .ShowGameOverScreen
      5F24   48         PHA
