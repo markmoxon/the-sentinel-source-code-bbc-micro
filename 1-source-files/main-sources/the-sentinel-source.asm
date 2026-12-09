@@ -29509,27 +29509,27 @@
                         \ calculations
 
  DEC soundCounter       \ Decrement the sound counter so we can detect when the
- BPL irqh2              \ current sound effect has finished, making sure it
+ BPL irqh5              \ current sound effect has finished, making sure it
  INC soundCounter       \ doesn't go below zero
 
-.irqh2
+.irqh5
 
  LDA gameInProgress     \ If bit 7 of gameInProgress is set then a game is not
- BMI irqh8              \ currently in progress and we are in the title and
-                        \ preview screens, so jump to irqh8 to skip the
+ BMI irqh12             \ currently in progress and we are in the title and
+                        \ preview screens, so jump to irqh12 to skip the
                         \ following and return from the interrupt handler
                         \ without updating the game state
 
  LDA sentinelHasWon     \ If bit 7 of sentinelHasWon is set then the Sentinel
- BMI irqh7              \ has won the game, so jump to irqh7 to draw black dots
+ BMI irqh11             \ has won the game, so jump to irqh11 to draw black dots
                         \ on the game over screen (when it is showing)
 
  LDA gamePaused         \ If bit 7 of gamePaused is set then the game is paused,
- BMI irqh5              \ so jump to irqh5 to scan for the unpause and volume
+ BMI irqh9              \ so jump to irqh9 to scan for the unpause and volume
                         \ keys and return from the interrupt handler
 
  LDA scrollCounter      \ If scrollCounter = 0 then we do not need to scroll the
- BEQ irqh3              \ player's landscape view, so jump to irqh3 to skip the
+ BEQ irqh6              \ player's landscape view, so jump to irqh6 to skip the
                         \ scrolling process
 
                         \ If we get here then we still have scrollCounter steps
@@ -29547,29 +29547,29 @@
                         \ we need to redraw it to prevent the energy icons and
                         \ scanner from moving
 
-.irqh3
+.irqh6
 
  LDA activateSentinel   \ If bit 7 of activateSentinel is set then the Sentinel
- BMI irqh4              \ has not yet been activated at the start of the game,
-                        \ so jump to irqh4 to skip the following
+ BMI irqh7              \ has not yet been activated at the start of the game,
+                        \ so jump to irqh7 to skip the following
 
  JSR UpdateEnemyTimers  \ Update the timers that control the enemy tactics
 
  JSR UpdateScanner      \ Update the scanner, if required
 
-.irqh4
+.irqh7
 
  LDA focusOnKeyAction   \ If bit 7 of focusOnKeyAction is set then the game is
- BMI irqh8              \ currently focusing effort on implementing a key action
-                        \ such as a landscape pan, so jump to irqh8 to skip the
+ BMI irqh12             \ currently focusing effort on implementing a key action
+                        \ such as a landscape pan, so jump to irqh12 to skip the
                         \ following keyboard scan
 
  JSR CheckForKeyPresses \ Check for various game key presses and update the key
                         \ logger and relevant variables
 
- JMP irqh8              \ Jump to irqh8 to return from the interrupt handler
+ JMP irqh12             \ Jump to irqh12 to return from the interrupt handler
 
-.irqh5
+.irqh9
 
                         \ If we get here then the game is paused, so we scan for
                         \ key presses and discard them all except for the
@@ -29588,24 +29588,24 @@
  LDA #%10000000         \ Set A = %10000000 to reset the three entries, as the
                         \ set bit 7 indicates an empty entry in the logger
 
-.irqh6
+.irqh10
 
  STA keyLogger,X        \ Reset the X-th entry in the key logger
 
  DEX                    \ Decrement the loop counter
 
- BPL irqh6              \ Loop back until we have reset all four entries
+ BPL irqh10             \ Loop back until we have reset all four entries
 
- JMP irqh8              \ Jump to irqh8 to return from the interrupt handler
+ JMP irqh12             \ Jump to irqh12 to return from the interrupt handler
 
-.irqh7
+.irqh11
 
                         \ If we get here then the Sentinel has won the game, so
                         \ we draw black dots on the game over screen (when it is
                         \ showing)
 
  LDA drawLandscape      \ If bit 7 of drawLandscape is clear, skip the following
- BPL irqh8              \ to return from the interrupt handler
+ BPL irqh12             \ to return from the interrupt handler
 
                         \ If bit 7 of drawLandscape is set then we are showing
                         \ the game over screen, which combines dithering of an
@@ -29618,7 +29618,7 @@
                         \ colour 1 (black) to fade the screen to black in a
                         \ slowly decaying manner
 
-.irqh8
+.irqh12
 
  PLA                    \ Restore A, X and Y from the stack
  TAY
