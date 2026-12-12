@@ -5518,10 +5518,10 @@
  JSR FillScreen         \ Call FillScreen to fill the screen buffer with the
                         \ background specified in screenBackground
                         \
-                        \ screenBackground variable is zeroed in DrawTitleView
-                        \ before the gameplay starts, so all calls to the
-                        \ FillScreen routine during gameplay fill the buffer
-                        \ with alternating colour 0/1 (blue/black) pixel rows,
+                        \ screenBackground is zeroed in DrawTitleView before the
+                        \ gameplay starts, so all calls to the FillScreen
+                        \ routine during gameplay fill the buffer with
+                        \ alternating colour 0/1 (blue/black) pixel rows,
                         \ for the sky
 
  JSR UseColumnBuffer    \ Configure the column buffer for use so we draw the
@@ -5621,10 +5621,10 @@
  JSR FillScreen         \ Call FillScreen to fill the screen buffer with the
                         \ background specified in screenBackground
                         \
-                        \ screenBackground variable is zeroed in DrawTitleView
-                        \ before the gameplay starts, so all calls to the
-                        \ FillScreen routine during gameplay fill the buffer
-                        \ with alternating colour 0/1 (blue/black) pixel rows,
+                        \ screenBackground is zeroed in DrawTitleView before the
+                        \ gameplay starts, so all calls to the FillScreen
+                        \ routine during gameplay fill the buffer with
+                        \ alternating colour 0/1 (blue/black) pixel rows,
                         \ for the sky
 
  JSR UseRowBuffer       \ Configure the row buffer for use so we draw the
