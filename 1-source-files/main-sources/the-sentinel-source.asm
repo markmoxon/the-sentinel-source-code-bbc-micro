@@ -20117,18 +20117,17 @@
  LDA #128               \ Set the low byte of xDelta(Hi Lo) to 128
  STA xDeltaLo
 
- CLC                    \ Set the high byte of xDelta(Hi Lo) to the
- LDA xTile              \ following:
- SBC xTileViewer        \
- SEC                    \   xTile - xTileViewer - 1 - xTitleOffset
- SBC xTitleOffset       \
- STA xDeltaHi           \ Note that xTitleOffset is zero during gameplay, and is
-                        \ only non-zero when we are drawing large 3D text on the
+ CLC                    \ Set the high byte of xDelta(Hi Lo) to the following:
+ LDA xTile              \
+ SBC xTileViewer        \   xTile - xTileViewer - 1 - xTitleOffset
+ SEC                    \
+ SBC xTitleOffset       \ Note that xTitleOffset is zero during gameplay, and is
+ STA xDeltaHi           \ only non-zero when we are drawing large 3D text on the
                         \ title screen, so let's ignore it for now to keep
                         \ things simple
                         \
-                        \ Setting the low byte to 128 effectively adds 0.5 to
-                        \ the result, so we get this:
+                        \ Setting the low byte of xDelta to 128 effectively adds
+                        \ 0.5 to the result, so we get this:
                         \
                         \   xDelta(Hi Lo) = xTile - xTileViewer - 0.5
                         \
@@ -20164,13 +20163,12 @@
  LDA #128               \ Set the low byte of zDelta(Hi Lo) to 128
  STA zDeltaLo
 
- CLC                    \ Set the high byte of zDelta(Hi Lo) to the
- LDA zTile              \ following:
- SBC zTileViewer        \
- STA zDeltaHi           \   zTile - zTileViewer - 1
-                        \
-                        \ Setting the low byte to 128 effectively adds 0.5 to
-                        \ the result, so we get this:
+ CLC                    \ Set the high byte of zDelta(Hi Lo) to the following:
+ LDA zTile              \
+ SBC zTileViewer        \   zTile - zTileViewer - 1
+ STA zDeltaHi           \
+                        \ Setting the low byte of zDelta to 128 effectively adds
+                        \ 0.5 to the result, so we get this:
                         \
                         \   zDelta(Hi Lo) = zTile - zTileViewer - 0.5
                         \
@@ -20534,9 +20532,7 @@
 
  LDA yObjectHi,Y        \ At this point we have reached the object on the tile
  STA U                  \ itself, so set U to the y-coordinate of that object,
-                        \ which will be the tile altitude, and return from the
-                        \ subroutine with the C flag clear to denote a flat
-                        \ tile, as objects are only ever placed on flat tiles
+                        \ which will be the tile altitude
 
  JMP tang9              \ Jump to tang9 to keep going, leaving the tile's entry
                         \ in the tileViewData table alone (so it still contains
@@ -21827,7 +21823,7 @@
                         \ in the tile row at z-coordinate zTile, working from
                         \ right to left
 
- DEC zTile              \ Decrement outer loop counter
+ DEC zTile              \ Decrement the tile z-coordinate in the outer loop
 
  BPL land4              \ Loop back until we have processed all the tile rows in
                         \ the landscape, working from the back of the landscape
