@@ -14874,8 +14874,8 @@
                         \ will be a black screen with stars
 
  BIT drawLandscape      \ If bit 7 of drawLandscape is clear then we need to
- BPL updo4              \ draw both the object and the surrounding landscape, so
-                        \ jump to updo4 to do this
+ BPL updo5              \ draw both the object and the surrounding landscape, so
+                        \ jump to updo5 to do this
 
                         \ If bit 7 of drawLandscape is set then we are showing
                         \ the game over screen, so we just need to draw the
@@ -14885,15 +14885,15 @@
  LDY currentObject      \ Draw the current object into the screen buffer
  JSR DrawObject
 
- JMP updo5              \ Jump to updo5 to skip the following instruction and
+ JMP updo6              \ Jump to updo6 to skip the following instruction and
                         \ move on to updating the screen
 
-.updo4
+.updo5
 
  JSR DrawLandscapeView  \ Draw the object into the screen buffer, as part of the
                         \ landscape view
 
-.updo5
+.updo6
 
                         \ By this point we have drawn the updated object into
                         \ the screen buffer, so we now need to copy the results
@@ -14949,11 +14949,11 @@
  ADC U
 
  CMP #&80               \ If the high byte in A >= &80 then the new address is
- BCC updo6              \ past the end of screen memory, so subtract &20 from
+ BCC updo7              \ past the end of screen memory, so subtract &20 from
  SBC #&20               \ the high byte so the address wraps around within the
                         \ range of screen memory between &6000 and &8000
 
-.updo6
+.updo7
 
  STA objScreenAddr+1    \ Store the high byte of the result, so we now have:
                         \
@@ -14965,12 +14965,12 @@
                         \ top-left corner of the object's position on-screen
 
  BIT ditherObjectSights \ If bit 6 of ditherObjectSights is clear then we do not
- BVC updo8              \ draw the object on-screen with a dithered effect, so
-                        \ jump to updo8 to skip the following and move straight
+ BVC updo9              \ draw the object on-screen with a dithered effect, so
+                        \ jump to updo9 to skip the following and move straight
                         \ on to drawing the whole object to the screen
 
  BIT sentinelHasWon     \ If bit 7 of sentinelHasWon is clear then the Sentinel
- BPL updo7              \ has not won the game, so skip the following to leave
+ BPL updo8              \ has not won the game, so skip the following to leave
                         \ ditherOuterLoop set to 25, which is the correct amount
                         \ of time to spend dithering when updating objects on
                         \ landscape during gameplay
@@ -14982,22 +14982,22 @@
                         \ for 40 outer loops rather than 25, where each inner
                         \ loop dithers 255 pixels to the screen
 
-.updo7
+.updo8
 
  JSR DitherScreenBuffer \ Dither the contents of the screen buffer onto the
                         \ screen
                         \
                         \ Note that this process does not update the entire
-                        \ object on-screen, so we will need to do that at updo8
+                        \ object on-screen, so we will need to do that at updo9
                         \ below once we have finished dithering
 
  LDA sentinelHasWon     \ If bit 7 of sentinelHasWon is set then the Sentinel
- BMI updo12             \ has won the game and we are therefore drawing the game
+ BMI updo13             \ has won the game and we are therefore drawing the game
                         \ over screen and we don't want to draw the victorious
-                        \ enemy completely, so jump to updo12 to skip the part
+                        \ enemy completely, so jump to updo13 to skip the part
                         \ where the object is fully drawn on-screen
 
-.updo8
+.updo9
 
                         \ By this point we have either finished dithering the
                         \ updated object onto the screen (if dithering was
@@ -15034,11 +15034,11 @@
                         \ whole object (or as many as we can fit into the column
                         \ buffer, at least)
 
- JMP updo11             \ We are now ready to copy the configured number of
+ JMP updo12             \ We are now ready to copy the configured number of
                         \ character columns from the screen buffer to the
-                        \ screen, so jump into the following loop at updo11
+                        \ screen, so jump into the following loop at updo12
 
-.updo9
+.updo10
 
                         \ We have updated an on-screen character column, so now
                         \ we move to the next character column to the right
@@ -15052,11 +15052,11 @@
  ADC #0
 
  CMP #&80               \ If the high byte in A >= &80 then the new address is
- BCC updo10             \ past the end of screen memory, so subtract &20 from
+ BCC updo11             \ past the end of screen memory, so subtract &20 from
  SBC #&20               \ the high byte so the address wraps around within the
                         \ range of screen memory between &6000 and &8000
 
-.updo10
+.updo11
 
  STA objScreenAddr+1    \ Store the high byte of the result, so we now have:
                         \
@@ -15070,7 +15070,7 @@
                         \
                         \ with the address wrapped around as required
 
-.updo11
+.updo12
 
                         \ This is where we enter the screen-updating loop
 
@@ -15091,10 +15091,10 @@
  DEC loopCounter        \ Decrement the loop counter to move on to the next
                         \ character column in the updated object
 
- BNE updo9              \ Loop back to keep drawing character columns from the
+ BNE updo10             \ Loop back to keep drawing character columns from the
                         \ screen buffer until we have drawn them all
 
-.updo12
+.updo13
 
                         \ We now need to check whether we have updated the whole
                         \ object on-screen
@@ -15120,8 +15120,8 @@
                         \ contains the number of character columns that we still
                         \ have to draw
 
- BEQ updo13             \ If A = 0 then we have drawn the whole object, so jump
-                        \ to updo13 to finish off
+ BEQ updo14             \ If A = 0 then we have drawn the whole object, so jump
+                        \ to updo14 to finish off
 
                         \ If we get here then A is non-zero so we still have
                         \ more of the object to update on-screen, so we update
@@ -15144,14 +15144,14 @@
  JMP updo3              \ Jump back to updo3 to update the second part of the
                         \ on-screen object
 
-.updo13
+.updo14
 
  LSR doNotDrawSights    \ Clear bit 7 of doNotDrawSights so the DrawSights
                         \ routine is enabled once again
 
  LDA sightsAreVisible   \ If bit 7 of sightsAreVisible is clear then the sights
- BPL updo14             \ are not currently being shown on-screen, so jump to
-                        \ updo14 to skip the following
+ BPL updo15             \ are not currently being shown on-screen, so jump to
+                        \ updo15 to skip the following
 
  SEI                    \ Disable interrupts to ensure that the screen doesn't
                         \ scroll while we are drawing the sights, as that could
@@ -15163,7 +15163,7 @@
 
  CLI                    \ Re-enable interrupts
 
-.updo14
+.updo15
 
  JMP updo1              \ We have finished updating the object, so jump to updo1
                         \ to reset the various dither-related variables and
@@ -16553,7 +16553,7 @@
 
 \ ******************************************************************************
 \
-\       Name: DrawPolygonLines (Part 1 of 4)
+\       Name:  (Part 1 of 4)
 \       Type: Subroutine
 \   Category: Drawing polygons
 \    Summary: Draw an analysed polygon into the screen buffer
@@ -16570,6 +16570,17 @@
 \
 \   yPolygonBottom      The pixel line number of the bottom of the polygon (the
 \                       lowest y-coordinate in the polygon)
+\
+\   Y                   The value of screenBufferType, i.e. the type of screen
+\                       buffer that we want to draw into
+\
+\                         * 0 = left row buffer (for up/down pan)
+\                               for the first 256 bytes of the 320-byte row
+\
+\                         * 1 = right row buffer (for up/down pan)
+\                               for the last 64 bytes of the 320-byte row
+\
+\                         * 2 = column buffer (for left/right pan)
 \
 \ ------------------------------------------------------------------------------
 \
@@ -16664,7 +16675,11 @@
  STA R                  \
  LDA S                  \ This addition is performed for all buffer types, but
  ADC buffersOffsetHi,Y  \ the addition is only non-zero for the right row buffer
- STA S
+ STA S                  \
+                        \ So (S R) contains the screen address of the start of
+                        \ the pixel row containing the pixel line number in
+                        \ yPolygonTop, plus a buffer offset of 96 for the right
+                        \ row buffer
 
  LDA polygonColours     \ Set A to the polygon colour byte for the polygon we
                         \ we are drawing
@@ -20134,7 +20149,7 @@
                         \ So this is the delta along the x-axis between the
                         \ viewer and the tile that we are analysing
 
- BPL tang1              \ If the result is positive then jump to tang1 to skip
+ BPL tang2              \ If the result is positive then jump to tang2 to skip
                         \ the following
 
  LDA #0                 \ Negate the result to make it positive, so we now have:
@@ -20144,7 +20159,7 @@
  LDA #0
  SBC xDeltaHi
 
-.tang1
+.tang2
 
  STA xDeltaAbsoluteHi   \ Set xDeltaAbsoluteHi = |xDeltaHi|
                         \
@@ -20175,7 +20190,7 @@
                         \ So this is the delta along the z-axis between the
                         \ viewer and the tile that we are analysing
 
- BPL tang2              \ If the result is positive then jump to tang2 to skip
+ BPL tang3              \ If the result is positive then jump to tang3 to skip
                         \ the following
 
  LDA #0                 \ Negate the result to make it positive, so we now have:
@@ -20185,7 +20200,7 @@
  LDA #0
  SBC zDeltaHi
 
-.tang2
+.tang3
 
  STA zDeltaAbsoluteHi   \ Set zDeltaAbsoluteHi = |zDeltaHi|
                         \
@@ -20318,10 +20333,10 @@
                         \ DrawLandscapeView is working with tiles
 
  BIT viewingArcRightYaw \ If bit 7 of the quadrant containing the right edge of
- BMI tang4              \ the viewing arc is set, jump to tang4
+ BMI tang5              \ the viewing arc is set, jump to tang5
 
- BVS tang3              \ If bit 6 of the quadrant containing the right edge of
-                        \ the viewing arc is set, jump to tang3
+ BVS tang4              \ If bit 6 of the quadrant containing the right edge of
+                        \ the viewing arc is set, jump to tang4
 
                         \ If we get here then:
                         \
@@ -20338,9 +20353,9 @@
 
  LDY zTile              \ Set Y = zTile
 
- JMP tang6              \ Jump to tang6 to keep going
+ JMP tang7              \ Jump to tang7 to keep going
 
-.tang3
+.tang4
 
                         \ If we get here then:
                         \
@@ -20363,15 +20378,15 @@
  SBC xTile
  TAY
 
- JMP tang6              \ Jump to tang6 to keep going
+ JMP tang7              \ Jump to tang7 to keep going
 
-.tang4
+.tang5
 
                         \ If we get here then bit 7 of the quadrant containing
                         \ the right edge of the viewing arc is set
 
- BVS tang5              \ If bit 6 of the quadrant containing the right edge of
-                        \ the viewing arc is set, jump to tang5
+ BVS tang6              \ If bit 6 of the quadrant containing the right edge of
+                        \ the viewing arc is set, jump to tang6
 
                         \ If we get here then:
                         \
@@ -20394,9 +20409,9 @@
  SBC zTile
  TAY
 
- JMP tang6              \ Jump to tang6 to keep going
+ JMP tang7              \ Jump to tang7 to keep going
 
-.tang5
+.tang6
 
                         \ If we get here then:
                         \
@@ -20419,7 +20434,7 @@
 
  LDY xTile              \ Set Y = yTile
 
-.tang6
+.tang7
 
                         \ We now have the tile coordinates for the tile that we
                         \ are analysing, but in 3D world coordinates, so we can
@@ -20506,11 +20521,11 @@
                         \ the tile data from tileDataPage(1 0)
 
  CMP #%11000000         \ If both bits 6 and 7 are set in the tile data then the
- BCC tang8              \ tile we are analysing contains an object, in which
+ BCC tang9              \ tile we are analysing contains an object, in which
                         \ case keep going, otherwise there is no object on the
-                        \ tile so jump to tang8
+                        \ tile so jump to tang9
 
-.tang7
+.tang8
 
                         \ If we get here then the tile we are analysing contains
                         \ an object and the tile data is in A
@@ -20523,9 +20538,9 @@
  LDA objectFlags,Y      \ Set A to the object flags for the object on the tile
 
  CMP #%01000000         \ If bit 6 of the object flags for object #Y is set
- BCS tang7              \ then object #Y is stacked on top of another object,
+ BCS tang8              \ then object #Y is stacked on top of another object,
                         \ and that object number is in bits 0 to 5 of the object
-                        \ flags, so jump to tang7 to extract that object number
+                        \ flags, so jump to tang8 to extract that object number
                         \ from A and check the flags again (so this works down
                         \ through the stack of objects until we reach the object
                         \ at the bottom of the stack)
@@ -20534,11 +20549,11 @@
  STA U                  \ itself, so set U to the y-coordinate of that object,
                         \ which will be the tile altitude
 
- JMP tang9              \ Jump to tang9 to keep going, leaving the tile's entry
+ JMP tang10             \ Jump to tang10 to keep going, leaving the tile's entry
                         \ in the tileViewData table alone (so it still contains
                         \ the tile data that we stored in part 2)
 
-.tang8
+.tang9
 
                         \ If we get here then the tile we are analysing does not
                         \ contain an object and the tile data is in A, with Y
@@ -20595,7 +20610,7 @@
  LDY T                  \ Fetch the Y-th bit from the visibility byte, which
  AND visibileBitMask,Y  \ contains the specific visibility bit for this tile
 
- BNE tang9              \ If the visibility bit is set then A will be non-zero,
+ BNE tang10             \ If the visibility bit is set then A will be non-zero,
                         \ so skip the following instruction, leaving the entry
                         \ for this tile to contain the non-zero tile data that
                         \ we stored in tileViewData,X at the end of part 2
@@ -20604,7 +20619,7 @@
                         \ tileViewData table for this tile (which otherwise
                         \ would contain the tile data that we set in part 2)
 
-.tang9
+.tang10
 
  LDX viewingObject      \ Set X to the number of the object that is viewing the
                         \ landscape
@@ -20679,25 +20694,25 @@
                         \ If the yaw limit is the screen size, then the two bits
                         \ determine whether the tile is on-screen
 
- LDA drawViewYawHi,Y    \ If drawViewYawHi < bufferMinYawHi, jump to tang11 to
+ LDA drawViewYawHi,Y    \ If drawViewYawHi < bufferMinYawHi, jump to tang12 to
  CMP bufferMinYawHi     \ return with tileIsOnScreen = 0, as the tile is off the
- BCC tang11             \ left of the screen edge
+ BCC tang12             \ left of the screen edge
 
- BNE tang10             \ If drawViewYawHi > bufferMinYawHi, jump to tang10 with
+ BNE tang11             \ If drawViewYawHi > bufferMinYawHi, jump to tang11 with
                         \ the C flag set to set bit 7 of tileIsOnScreen
 
                         \ If we get here then drawViewYawHi = bufferMinYawHi, so
                         \ we now check the low bytes
 
- LDA drawViewYawLo,Y    \ If drawViewYawLo < bufferMinYawLo, jump to tang11 to
+ LDA drawViewYawLo,Y    \ If drawViewYawLo < bufferMinYawLo, jump to tang12 to
  CMP bufferMinYawLo     \ return with tileIsOnScreen = 0
- BCC tang11
+ BCC tang12
 
  LDA drawViewYawHi,Y    \ If we get here then drawViewYawLo >= bufferMinYawLo,
                         \ so the C flag is set, and we set A to drawViewYawHi
                         \ for the comparison below
 
-.tang10
+.tang11
 
                         \ If we get here then the C flag is set, as we have to
                         \ pass through a BCC to get here
@@ -20706,8 +20721,8 @@
                         \ tile is on or to the right of the minimum yaw limit,
                         \ i.e. to the right of the left edge of the screen
 
- CMP bufferMaxYawHi     \ If drawViewYawHi < bufferMaxYawHi, jump to tang11 to
- BCC tang11             \ return from the routine with bit 0 of tileIsOnScreen
+ CMP bufferMaxYawHi     \ If drawViewYawHi < bufferMaxYawHi, jump to tang12 to
+ BCC tang12             \ return from the routine with bit 0 of tileIsOnScreen
                         \ clear
 
                         \ If we get here then drawViewYawHi >= bufferMaxYawHi,
@@ -20717,7 +20732,7 @@
                         \ is to the right of the maximum yaw limit, i.e. to the
                         \ right of the right edge of the screen
 
-.tang11
+.tang12
 
  LDY yStoreTileView     \ Restore Y so that it's preserved
 
@@ -27922,7 +27937,8 @@
 
  BNE MakeSoundEnvelope  \ Jump to MakeSoundEnvelope to set up Y and apply the
                         \ OSWORD command to the (Y X) block, which makes the
-                        \ relevant sound (this BNE is effectively a JMP as A is
+                        \ relevant sound and returns fro mthe subroutine using
+                        \ a tail call (this BNE is effectively a JMP as A is
                         \ never zero)
 
 \ ******************************************************************************
@@ -29339,6 +29355,8 @@
 \                         * 8 = Scanner box (middle)
 \
 \                         * 9 = Scanner box (right)
+\
+\   xIconCounter        The column in which to draw the icon
 \
 \ ------------------------------------------------------------------------------
 \
@@ -37500,11 +37518,11 @@
  ADC screenAddr+1
 
  CMP #&80               \ If the high byte in A >= &80 then the new address is
- BCC dots2              \ past the end of screen memory, so subtract &20 from
+ BCC dots3              \ past the end of screen memory, so subtract &20 from
  SBC #&20               \ the high byte so the address wraps around within the
                         \ range of screen memory between &6000 and &8000
 
-.dots2
+.dots3
 
  STA screenAddr+1       \ Store the high byte of the result, so we now have:
                         \
@@ -37534,10 +37552,10 @@
                         \ slowly turn the screen to black
 
  BIT dotColour          \ If bit 7 of dotColour is set, flip the two bits of the
- BPL dots3              \ pixel so they are drawn in colour 2 (%10), for when we
+ BPL dots4              \ pixel so they are drawn in colour 2 (%10), for when we
  EOR pixelBitMask,X     \ we want to draw coloured stars instead
 
-.dots3
+.dots4
 
  STA (screenAddr),Y     \ Store the updated pixel byte in screenAddr(1 0) to
                         \ draw a black dot or a coloured star on-screen

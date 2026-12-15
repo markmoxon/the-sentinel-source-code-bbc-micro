@@ -5441,9 +5441,9 @@
      1FCA   A4 01      LDY &01
      1FCC   20 33 5D   JSR &5D33
      1FCF   4C D5 1F   JMP &1FD5
-.updo4
-     1FD2   20 24 26   JSR &2624
 .updo5
+     1FD2   20 24 26   JSR &2624
+.updo6
      1FD5   A0 00      LDY #&00
      1FD7   20 FB 38   JSR &38FB
      1FDA   A6 6E      LDX &6E
@@ -5468,7 +5468,7 @@
      2002   C9 80      CMP #&80
      2004   90 02      BCC &2008
      2006   E9 20      SBC #&20
-.updo6
+.updo7
      2008   8D 93 20   STA &2093
      200B   2C 6D 0C   BIT &0C6D
      200E   50 12      BVC &2022
@@ -5476,11 +5476,11 @@
      2013   10 05      BPL &201A
      2015   A9 28      LDA #&28
      2017   8D 94 20   STA &2094
-.updo7
+.updo8
      201A   20 5F 5E   JSR &5E5F
      201D   AD 4E 0C   LDA &0C4E
      2020   30 3F      BMI &2061
-.updo8
+.updo9
      2022   78         SEI
      2023   20 A7 3A   JSR &3AA7
      2026   38         SEC
@@ -5493,7 +5493,7 @@
      2035   AD 69 0C   LDA &0C69
      2038   85 15      STA &15
      203A   4C 58 20   JMP &2058
-.updo9
+.updo10
      203D   AD 92 20   LDA &2092
      2040   18         CLC
      2041   69 08      ADC #&08
@@ -5504,15 +5504,15 @@
      204D   C9 80      CMP #&80
      204F   90 02      BCC &2053
      2051   E9 20      SBC #&20
-.updo10
+.updo11
      2053   8D 93 20   STA &2093
      2056   85 65      STA &65
-.updo11
+.updo12
      2058   A4 08      LDY &08
      205A   20 32 38   JSR &3832
      205D   C6 15      DEC &15
      205F   D0 DC      BNE &203D
-.updo12
+.updo13
      2061   AD 62 0C   LDA &0C62
      2064   18         CLC
      2065   6D 69 0C   ADC &0C69
@@ -5525,14 +5525,14 @@
      2077   8D 69 0C   STA &0C69
      207A   8D 94 20   STA &2094
      207D   4C 98 1F   JMP &1F98
-.updo13
+.updo14
      2080   4E D7 0C   LSR &0CD7
      2083   AD 5F 0C   LDA &0C5F
      2086   10 05      BPL &208D
      2088   78         SEI
      2089   20 D9 39   JSR &39D9
      208C   58         CLI
-.updo14
+.updo15
      208D   4C 78 1F   JMP &1F78
 .screenBufferAddr
      2090   00 00
@@ -6691,7 +6691,7 @@
      283A   85 80      STA &80
      283C   A9 00      LDA #&00
      283E   E5 86      SBC &86
-.tang1
+.tang2
      2840   85 83      STA &83
      2842   A9 80      LDA #&80
      2844   85 82      STA &82
@@ -6706,7 +6706,7 @@
      2854   85 82      STA &82
      2856   A9 00      LDA #&00
      2858   E5 88      SBC &88
-.tang2
+.tang3
      285A   85 85      STA &85
      285C   20 67 55   JSR &5567
      285F   A4 21      LDY &21
@@ -6724,14 +6724,14 @@
      2879   A6 24      LDX &24
      287B   A4 26      LDY &26
      287D   4C A4 28   JMP &28A4
-.tang3
+.tang4
      2880   A6 26      LDX &26
      2882   A9 1F      LDA #&1F
      2884   38         SEC
      2885   E5 24      SBC &24
      2887   A8         TAY
      2888   4C A4 28   JMP &28A4
-.tang4
+.tang5
      288B   70 0F      BVS &289C
      288D   A9 1F      LDA #&1F
      288F   38         SEC
@@ -6742,13 +6742,13 @@
      2896   E5 26      SBC &26
      2898   A8         TAY
      2899   4C A4 28   JMP &28A4
-.tang5
+.tang6
      289C   A9 1F      LDA #&1F
      289E   38         SEC
      289F   E5 26      SBC &26
      28A1   AA         TAX
      28A2   A4 24      LDY &24
-.tang6
+.tang7
      28A4   84 74      STY &74
      28A6   8A         TXA
      28A7   0A         ASL A
@@ -6768,7 +6768,7 @@
      28BD   9D 80 01   STA &0180,X
      28C0   C9 C0      CMP #&C0
      28C2   90 12      BCC &28D6
-.tang7
+.tang8
      28C4   29 3F      AND #&3F
      28C6   A8         TAY
      28C7   B9 00 01   LDA &0100,Y
@@ -6777,7 +6777,7 @@
      28CE   B9 40 09   LDA &0940,Y
      28D1   85 75      STA &75
      28D3   4C EE 28   JMP &28EE
-.tang8
+.tang9
      28D6   4A         LSR A
      28D7   4A         LSR A
      28D8   4A         LSR A
@@ -6792,7 +6792,7 @@
      28E6   39 E2 24   AND &24E2,Y
      28E9   D0 03      BNE &28EE
      28EB   9D 80 01   STA &0180,X
-.tang9
+.tang10
      28EE   A6 6E      LDX &6E
      28F0   A9 00      LDA #&00
      28F2   38         SEC
@@ -6814,12 +6814,12 @@
      2918   C5 28      CMP &28
      291A   90 0B      BCC &2927
      291C   B9 00 55   LDA &5500,Y
-.tang10
+.tang11
      291F   66 7F      ROR &7F
      2921   C5 12      CMP &12
      2923   90 02      BCC &2927
      2925   E6 7F      INC &7F
-.tang11
+.tang12
      2927   A4 0F      LDY &0F
      2929   A5 7F      LDA &7F
      292B   18         CLC
@@ -16670,7 +16670,7 @@
      5702   C9 80      CMP #&80
      5704   90 02      BCC &5708
      5706   E9 20      SBC #&20
-.dots2
+.dots3
      5708   85 23      STA &23
      570A   A5 2A      LDA &2A
      570C   2A         ROL A
@@ -16686,7 +16686,7 @@
      571E   2C 2F 57   BIT &572F
      5721   10 03      BPL &5726
      5723   5D 7F 22   EOR &227F,X
-.dots3
+.dots4
      5726   91 22      STA (&22),Y
      5728   CE 2E 57   DEC &572E
      572B   D0 B6      BNE &56E3
