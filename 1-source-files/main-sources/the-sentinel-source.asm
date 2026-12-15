@@ -16549,7 +16549,7 @@
 \       Type: Variable
 \   Category: Screen buffer
 \    Summary: An offset to add to the address of the right column screen buffer
-\             (low byte)
+\             (high byte)
 \
 \ ******************************************************************************
 
@@ -28314,7 +28314,7 @@
  LDA keyLogger+3        \ Set A to the key logger entry for "7", "8", COPY and
                         \ DELETE (volume down, volume up, pause, unpause)
 
- CMP #3                 \ If A <> 3 then DELETE is not being pressed, so jump
+ CMP #3                 \ If A <> 3 then DELETE is not being pressed, so jump to
  BNE paws1              \ paws1 to check for key presses (or wait until no key
                         \ is being pressed)
 
