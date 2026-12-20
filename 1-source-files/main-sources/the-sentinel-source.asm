@@ -29830,7 +29830,7 @@
                         \ We now set viewScreenAddr(1 0) to the new address of
                         \ the start of the player's landscape view, so that's
                         \ the address of the top-left corner of the view, just
-                        \ below the energy icon and scanner bar at the top of
+                        \ below the energy icon and scanner row at the top of
                         \ the screen
                         \
                         \ We now need to set toAddr(1 0) to the address in
@@ -40658,8 +40658,8 @@
 
                         \ We now set (ditherStore A) to the address of a random
                         \ row in the screen buffer, as an offset from the first
-                        \ screen row buffer at screenBufferRow0, using bits 0 to
-                        \ 4 of the random number in ditherRandom
+                        \ screen buffer at screenBufferRow0, using bits 0 to 4
+                        \ of the random number in ditherRandom
 
  LDA ditherRandom       \ Set ditherStore to bits 0 to 4 of our random number,
  AND #%00011111         \ so that's a number in the range 0 to &1F
