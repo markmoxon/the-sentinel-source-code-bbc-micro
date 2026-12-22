@@ -18848,10 +18848,10 @@
                         \ tile corners
 
  BIT viewingArcRightYaw \ If bit 7 of the quadrant containing the right edge of
- BMI dlan2              \ the viewing arc is set, jump to dlan2
+ BMI dlan3              \ the viewing arc is set, jump to dlan3
 
- BVS dlan1              \ If bit 6 of the quadrant containing the right edge of
-                        \ the viewing arc is set, jump to dlan1
+ BVS dlan2              \ If bit 6 of the quadrant containing the right edge of
+                        \ the viewing arc is set, jump to dlan2
 
                         \ If we get here then:
                         \
@@ -18874,9 +18874,9 @@
  LDA zObject,X          \ where object #X is on tile (x, z)
  STA zTileViewer
 
- JMP dlan4              \ Jump to dlan4 to keep going
+ JMP dlan5              \ Jump to dlan5 to keep going
 
-.dlan1
+.dlan2
 
                         \ If we get here then:
                         \
@@ -18917,15 +18917,15 @@
  LDA xObject,X
  STA zTileViewer
 
- JMP dlan4              \ Jump to dlan4 to keep going
+ JMP dlan5              \ Jump to dlan5 to keep going
 
-.dlan2
+.dlan3
 
                         \ If we get here then bit 7 of the quadrant containing
                         \ the right edge of the viewing arc is set
 
- BVS dlan3              \ If bit 6 of the quadrant containing the right edge of
-                        \ the viewing arc is set, jump to dlan3
+ BVS dlan4              \ If bit 6 of the quadrant containing the right edge of
+                        \ the viewing arc is set, jump to dlan4
 
                         \ If we get here then:
                         \
@@ -18969,9 +18969,9 @@
  SBC zObject,X
  STA zTileViewer
 
- JMP dlan4              \ Jump to dlan4 to keep going
+ JMP dlan5              \ Jump to dlan5 to keep going
 
-.dlan3
+.dlan4
 
                         \ If we get here then:
                         \
@@ -19023,7 +19023,7 @@
 \
 \ ******************************************************************************
 
-.dlan4
+.dlan5
 
  LDA #31                \ We now iterate through all the tile rows, from back to
  STA zTile              \ front towards the viewer, so set a row counter in
@@ -19062,7 +19062,7 @@
                         \ a row of tiles anchored, drawing each row in turn,
                         \ from the back of the view to the front
 
-.dlan5
+.dlan6
 
  LDA drawingTableOffset \ Flip drawingTableOffset between 0 and 32, so each call
  EOR #32                \ to GetTileViewEdges and GetTileViewAngles alternates
@@ -19102,25 +19102,25 @@
                         \ row forward, towards the viewer, so we can draw this
                         \ new row
 
- BMI dlan6              \ If we have already drawn all the rows from 31 to 0,
-                        \ jump to dlan6 to return from the subroutine with the
+ BMI dlan7              \ If we have already drawn all the rows from 31 to 0,
+                        \ jump to dlan7 to return from the subroutine with the
                         \ C flag clear
 
  LDY zTile              \ If the new tile row is not the tile row that contains
- CPY zTileViewer        \ the viewer, jump to dlan7 to draw it
- BNE dlan7
+ CPY zTileViewer        \ the viewer, jump to dlan8 to draw it
+ BNE dlan8
 
- JMP dlan18             \ The new tile row contains the viewer, so jump to
-                        \ dlan18 to draw this row as a special case
+ JMP dlan19             \ The new tile row contains the viewer, so jump to
+                        \ dlan19 to draw this row as a special case
 
-.dlan6
+.dlan7
 
  CLC                    \ Clear the C flag to indicate that we have drawn the
                         \ whole landscape
 
  RTS                    \ Return from the subroutine
 
-.dlan7
+.dlan8
 
                         \ We now check whether the new row, which we are about
                         \ to draw, has the same visible portion as the
@@ -19145,13 +19145,13 @@
 
  LDY xTileViewLeft      \ If xTileViewLeft = xTileViewLeftEdge then the left
  CPY xTileViewLeftEdge  \ edge of the visible row in this new row is at the same
- BEQ dlan11             \ place as in the previous row, so jump to dlan11 to
+ BEQ dlan12             \ place as in the previous row, so jump to dlan12 to
                         \ do the same check on the right edge
 
- BCC dlan9              \ If xTileViewLeft < xTileViewLeftEdge then the left
+ BCC dlan10             \ If xTileViewLeft < xTileViewLeftEdge then the left
                         \ edge of the visible row in this new row is less than
                         \ (i.e. to the left of) the edge in the previous row, so
-                        \ jump to dlan9 to go back to the previous row to fetch
+                        \ jump to dlan10 to go back to the previous row to fetch
                         \ the tile data needed to make the datasets match
 
                         \ Otherwise xTileViewLeft > xTileViewLeftEdge and the
@@ -19160,7 +19160,7 @@
                         \ previous row, so we need to fetch more data on the
                         \ left end of the current row to make the datasets match
 
-.dlan8
+.dlan9
 
  DEY                    \ Decrement Y to move left along the row by one tile
 
@@ -19178,13 +19178,13 @@
                         \   * tileIsOnScreen (also returned in A and the Z flag)
 
  CPY xTileViewLeftEdge  \ Loop back until we have moved left along the tile row
- BNE dlan8              \ all the way to the left edge in the previous row
+ BNE dlan9              \ all the way to the left edge in the previous row
 
- BEQ dlan11             \ Jump to dlan11 to move on to the checks on the right
+ BEQ dlan12             \ Jump to dlan12 to move on to the checks on the right
                         \ edge (this BEQ is effectively a JMP as we just passed
                         \ through a BNE)
 
-.dlan9
+.dlan10
 
                         \ If we get here then xTileViewLeft < xTileViewLeftEdge,
                         \ so we need to go back to the previous row to fetch
@@ -19215,7 +19215,7 @@
 
  LDY xTileViewLeftEdge  \ Set Y to the left edge for the previous row
 
-.dlan10
+.dlan11
 
  DEY                    \ Decrement Y to move left along the row by one tile
 
@@ -19233,7 +19233,7 @@
                         \   * tileIsOnScreen (also returned in A and the Z flag)
 
  CPY xTileViewLeft      \ Loop back until we have moved left along the tile row
- BNE dlan10             \ all the way to the left edge in the new row in front
+ BNE dlan11             \ all the way to the left edge in the new row in front
 
  STY xTileViewLeftEdge  \ Update xTileViewLeftEdge to store the newly moved edge
                         \ for the previous row
@@ -19245,7 +19245,7 @@
  EOR #32                \ to GetTileViewEdges and GetTileViewAngles once again
  STA drawingTableOffset \ store data in the new row's storage area
 
-.dlan11
+.dlan12
 
                         \ By this point we have checked the left edges of the
                         \ current and previous rows to fill in gaps in the tile
@@ -19255,14 +19255,14 @@
 
  LDY xTileViewRight     \ If xTileViewRight = xTileViewRightEdge then the right
  CPY xTileViewRightEdge \ edge of the visible row in this new row is at the same
- BEQ dlan15             \ place as in the previous row, so jump to dlan15 to
+ BEQ dlan16             \ place as in the previous row, so jump to dlan16 to
                         \ draw the new row as we have all the tile information
                         \ we need
 
- BCS dlan13             \ If xTileViewRight > xTileViewRightEdge then the right
+ BCS dlan14             \ If xTileViewRight > xTileViewRightEdge then the right
                         \ edge of the visible row in this new row is greater
                         \ then (i.e. to the right of) the edge in the previous
-                        \ row, so jump to dlan13 to go back to the previous row
+                        \ row, so jump to dlan14 to go back to the previous row
                         \ to fetch the tile data needed to make the datasets
                         \ match
 
@@ -19272,7 +19272,7 @@
                         \ row, so we need to fetch more data on the right end of
                         \ the current row to make the datasets match
 
-.dlan12
+.dlan13
 
  INY                    \ Increment Y to move right along the row by one tile
 
@@ -19290,13 +19290,13 @@
                         \   * tileIsOnScreen (also returned in A and the Z flag)
 
  CPY xTileViewRightEdge \ Loop back until we have moved right along the tile row
- BNE dlan12             \ all the way to the right edge in the previous row
+ BNE dlan13             \ all the way to the right edge in the previous row
 
- BEQ dlan15             \ Jump to dlan15 to draw the new row as we have all the
+ BEQ dlan16             \ Jump to dlan16 to draw the new row as we have all the
                         \ tile information we need (this BEQ is effectively a
                         \ JMP as we just passed through a BNE)
 
-.dlan13
+.dlan14
 
                         \ If we get here, xTileViewRight > xTileViewRightEdge,
                         \ so we need to go back to the previous row to fetch
@@ -19327,7 +19327,7 @@
 
  LDY xTileViewRightEdge \ Set Y to the right edge for the previous row
 
-.dlan14
+.dlan15
 
  INY                    \ Increment Y to move right along the row by one tile
 
@@ -19345,7 +19345,7 @@
                         \   * tileIsOnScreen (also returned in A and the Z flag)
 
  CPY xTileViewRight     \ Loop back until we have moved right along the tile row
- BNE dlan14             \ all the way to the right edge in the new row in front
+ BNE dlan15             \ all the way to the right edge in the new row in front
 
  STY xTileViewRightEdge \ Update xTileViewRightEdge to store the newly moved
                         \ edge for the previous row
@@ -19357,7 +19357,7 @@
  EOR #32                \ to GetTileViewEdges and GetTileViewAngles once again
  STA drawingTableOffset \ store data in the new row's storage area
 
-.dlan15
+.dlan16
 
                         \ By this point we have ensured that we have all the
                         \ tile data that we need to draw the new row
@@ -19367,9 +19367,9 @@
                         \ any objects on any of the tiles
 
  BIT keepCheckingPanKey \ If bit 7 of keepCheckingPanKey is clear then we should
- BPL dlan16             \ keep drawing the landscape irrespective of whether the
-                        \ pan key is still being pressed, so jump to dlan16 to
-                        \ jump back to dlan5 to keep drawing the landscape
+ BPL dlan17             \ keep drawing the landscape irrespective of whether the
+                        \ pan key is still being pressed, so jump to dlan17 to
+                        \ jump back to dlan6 to keep drawing the landscape
 
                         \ If we get here then we need to check whether the same
                         \ pan key is still being held down, and abort the
@@ -19382,16 +19382,16 @@
  JSR CheckForSamePanKey \ Check to see whether the same pan key is being
                         \ held down compared to the last time we checked
 
- BNE dlan17             \ If the same pan key is not being held down, jump to
-                        \ dlan17 to return from the subroutine with the C flag
+ BNE dlan18             \ If the same pan key is not being held down, jump to
+                        \ dlan18 to return from the subroutine with the C flag
                         \ set to indicate that this is the case
 
-.dlan16
+.dlan17
 
- JMP dlan5              \ Loop back to dlan5 to analyse and draw the next tile
+ JMP dlan6              \ Loop back to dlan6 to analyse and draw the next tile
                         \ row forward, towards the viewer
 
-.dlan17
+.dlan18
 
  SEC                    \ Set the C flag to indicate that we are aborting the
                         \ drawing of the landscape as the panning key is no
@@ -19409,7 +19409,7 @@
 \
 \ ******************************************************************************
 
-.dlan18
+.dlan19
 
                         \ If we get here then the tile row we are drawing
                         \ contains the viewer
@@ -19425,8 +19425,8 @@
  LDY xTileViewLeftEdge  \ Set Y to the tile number just inside the left edge of
  INY                    \ the visible portion of the row
 
- CPY xTileViewer        \ If this isn't the viewer's tile, jump to dlan19 to
- BNE dlan19             \ perform the same check on the right side
+ CPY xTileViewer        \ If this isn't the viewer's tile, jump to dlan20 to
+ BNE dlan20             \ perform the same check on the right side
 
                         \ If we get here then the visible part of the viewer's
                         \ tile row starts on the tile just to the left of their
@@ -19437,10 +19437,10 @@
                         \ from the left edge up to (but not including) the
                         \ viewer's tile
 
- JMP dlan20             \ Jump to dlan20 to draw the tile row containing the
+ JMP dlan21             \ Jump to dlan21 to draw the tile row containing the
                         \ viewer
 
-.dlan19
+.dlan20
 
                         \ If we get here then the left edge is not just to the
                         \ left of the viewer, so now we check the right edge
@@ -19449,8 +19449,8 @@
  DEY                    \ right edge of the visible portion
  DEY
 
- CPY xTileViewer        \ If this isn't the viewer's tile, jump to dlan21 to
- BNE dlan21             \ skip drawing the tile row altogether, as we can't see
+ CPY xTileViewer        \ If this isn't the viewer's tile, jump to dlan22 to
+ BNE dlan22             \ skip drawing the tile row altogether, as we can't see
                         \ it to the left or the right (so instead we move on to
                         \ drawing the player's tile)
 
@@ -19463,7 +19463,7 @@
  STY xTileViewLeftEdge  \ viewer's tile, so we draw from just right of the
                         \ viewer's tile to the right edge
 
-.dlan20
+.dlan21
 
                         \ We now draw the tile row containing the viewer, but
                         \ first we need to ensure we have the data for the tiles
@@ -19503,7 +19503,7 @@
                         \ xTileViewLeftEdge and xTileViewRightEdge, including
                         \ any objects on any of the tiles
 
-.dlan21
+.dlan22
 
                         \ We now draw the tile row beneath the viewer, but first
                         \ we need to ensure we have the data for the tile just
@@ -19566,7 +19566,7 @@
 
  LDA drawViewPitchHi,Y  \ If the high byte of the pitch angle of the front-left
  CMP #2                 \ edge of the viewer's tile is 2 or more, then it is off
- BCS dlan22             \ the top of the screen, so jump to dlan22 to skip
+ BCS dlan23             \ the top of the screen, so jump to dlan23 to skip
                         \ drawing it and instead return from the subroutine
 
  STA drawViewPitchHi+1,Y    \ Set the pitch angle for the tile corner in the
@@ -19604,7 +19604,7 @@
 
  JSR DrawFlatTile       \ Draw the flat tile under the viewer
 
-.dlan22
+.dlan23
 
  CLC                    \ Clear the C flag to indicate that we have drawn the
                         \ whole landscape
@@ -27632,13 +27632,13 @@
 .ProcessCharacter
 
  CMP #200               \ If the character in A >= 200 then it represents a text
- BCS char1              \ token, so jump to char1 to print the token
+ BCS pchr1              \ token, so jump to pchr1 to print the token
 
  JMP PrintVduCharacter  \ Otherwise the character in A is a simple one-byte
                         \ character or VDU command, so jump to PrintVduCharacter
                         \ to print it
 
-.char1
+.pchr1
 
  SBC #200               \ Set A = A - 200
                         \
@@ -30386,7 +30386,7 @@
                                             \ screenBufferRow0 = base address of
                                             \                    screen buffer
                                             \
-                                            \ 8 * 320 = the top row (row 0) of
+                                            \ 0 * 320 = the top row (row 0) of
                                             \           the 8-row screen buffer
                                             \
                                             \ -320 = - scrollScreen(Hi Lo)
@@ -30457,7 +30457,7 @@
                                             \ screenBufferRow0 = base address of
                                             \                    screen buffer
                                             \
-                                            \ 8 * 320 = the top row (row 0) of
+                                            \ 0 * 320 = the top row (row 0) of
                                             \           the 8-row screen buffer
                                             \
                                             \ -320 = - scrollScreen(Hi Lo)
@@ -31645,6 +31645,10 @@
 \    Summary: The change to apply to the screen address of the sights when they
 \             move into a new character block or row (low byte)
 \
+\ ------------------------------------------------------------------------------
+\
+\ This variable is unused in this version of The Sentinel.
+\
 \ ******************************************************************************
 
 .sightsMoveAddrLo
@@ -31670,6 +31674,10 @@
 \   Category: Sights
 \    Summary: The change to apply to the screen address of the sights when they
 \             move into a new character block or row (high byte)
+\
+\ ------------------------------------------------------------------------------
+\
+\ This variable is unused in this version of The Sentinel.
 \
 \ ******************************************************************************
 
