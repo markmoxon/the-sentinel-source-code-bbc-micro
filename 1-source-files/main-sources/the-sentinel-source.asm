@@ -30236,8 +30236,11 @@
 .updateOffsetLo
 
  EQUB LO(320 - 8)       \ Direction 0 = 320 - 8 (pan right, scroll left)
+
  EQUB LO(0)             \ Direction 1 = 0 (pan left, scroll right)
+
  EQUB LO(0)             \ Direction 2 = 0 (pan up, scroll down)
+
  EQUB LO(320 * 23)      \ Direction 3 = 320 * 23 (pan down, scroll up)
 
 \ ******************************************************************************
@@ -30253,8 +30256,11 @@
 .updateOffsetHi
 
  EQUB HI(320 - 8)       \ Direction 0 = 320 - 8 (pan right, scroll left)
+
  EQUB HI(0)             \ Direction 1 = 0 (pan left, scroll right)
+
  EQUB HI(0)             \ Direction 2 = 0 (pan up, scroll down)
+
  EQUB HI(320 * 23)      \ Direction 3 = 320 * 23 (pan down, scroll up)
 
 \ ******************************************************************************
@@ -30271,8 +30277,11 @@
 .scrollScreenLo
 
  EQUB LO(+8)            \ Direction 0 = +8 (pan right, scroll left)
+
  EQUB LO(-8)            \ Direction 1 = -8 (pan left, scroll right)
+
  EQUB LO(-320)          \ Direction 2 = -320 (pan up, scroll down)
+
  EQUB LO(+320)          \ Direction 3 = +320 (pan down, scroll up)
 
 \ ******************************************************************************
@@ -30289,8 +30298,11 @@
 .scrollScreenHi
 
  EQUB HI(+8)            \ Direction 0 = +8 (pan right, scroll left)
+
  EQUB HI(-8)            \ Direction 1 = -8 (pan left, scroll right)
+
  EQUB HI(-320)          \ Direction 2 = -320 (pan up, scroll down)
+
  EQUB HI(+320)          \ Direction 3 = +320 (pan down, scroll up)
 
 \ ******************************************************************************
