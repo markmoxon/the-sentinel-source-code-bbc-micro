@@ -1620,8 +1620,8 @@
 .tileData
 
  EQUB &00, &00, &00, &00, &00, &00, &00, &27    \ These values are workspace
- EQUB &29, &20, &27, &29, &29, &27, &20, &00    \ noise and have no meaning
- EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &29, &20, &27, &29, &29, &27, &20, &00    \ noise left over from the
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00    \ assembly process
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
  EQUB &00, &00, &00, &00, &00, &00, &00, &29
  EQUB &29, &29, &29, &29, &29, &29, &20, &00
@@ -1767,8 +1767,8 @@
 \ ******************************************************************************
 
  EQUB &FF, &00, &00, &00, &00, &00, &00, &00    \ These values are workspace
- EQUB &C0, &C0, &C0, &C0, &04, &04, &04, &04    \ noise and have no meaning
- EQUB &00, &00, &00, &64, &00, &00, &00, &FF
+ EQUB &C0, &C0, &C0, &C0, &04, &04, &04, &04    \ noise left over from the
+ EQUB &00, &00, &00, &64, &00, &00, &00, &FF    \ assembly process
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
  EQUB &00, &00, &00, &05, &00, &00, &00, &FF
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
@@ -1812,8 +1812,8 @@
 .xObject
 
  EQUB &00, &00, &00, &00, &00, &00, &00, &00    \ These values are workspace
- EQUB &00, &00, &00, &00, &00, &00, &00, &00    \ noise and have no meaning
- EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00    \ noise left over from the
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00    \ assembly process
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
@@ -1844,8 +1844,8 @@
 .yObjectHi
 
  EQUB &00, &00, &00, &00, &00, &00, &00, &00    \ These values are workspace
- EQUB &00, &00, &00, &00, &00, &00, &00, &00    \ noise and have no meaning
- EQUB &4B, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00    \ noise left over from the
+ EQUB &4B, &00, &00, &00, &00, &00, &00, &00    \ assembly process
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
@@ -1865,8 +1865,8 @@
 .zObject
 
  EQUB &00, &07, &00, &00, &00, &00, &00, &00    \ These values are workspace
- EQUB &00, &00, &00, &00, &00, &00, &00, &00    \ noise and have no meaning
- EQUB &BF, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00    \ noise left over from the
+ EQUB &BF, &00, &00, &00, &00, &00, &00, &00    \ assembly process
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
@@ -1888,8 +1888,8 @@
 .objectYawAngle
 
  EQUB &00, &CE, &F8, &00, &00, &00, &00, &00    \ These values are workspace
- EQUB &00, &00, &00, &00, &00, &00, &00, &00    \ noise and have no meaning
- EQUB &12, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00    \ noise left over from the
+ EQUB &12, &00, &00, &00, &00, &00, &00, &00    \ assembly process
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
@@ -1920,8 +1920,8 @@
 .yObjectLo
 
  EQUB &00, &00, &00, &00, &00, &00, &00, &00    \ These values are workspace
- EQUB &00, &00, &00, &00, &00, &00, &00, &00    \ noise and have no meaning
- EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00    \ noise left over from the
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00    \ assembly process
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
@@ -1960,8 +1960,8 @@
 .objectTypes
 
  EQUB &00, &06, &00, &00, &00, &00, &00, &00    \ These values are workspace
- EQUB &00, &00, &00, &00, &00, &00, &00, &00    \ noise and have no meaning
- EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00    \ noise left over from the
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00    \ assembly process
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
@@ -1988,8 +1988,8 @@
 .drawViewPitchLo
 
  EQUB &6F, &70, &71, &73, &74, &75, &76, &78    \ These values are workspace
- EQUB &79, &7B, &7C, &7E, &7F, &81, &82, &84    \ noise and have no meaning
- EQUB &86, &87, &89, &8B, &8D, &8E, &90, &92
+ EQUB &79, &7B, &7C, &7E, &7F, &81, &82, &84    \ noise left over from the
+ EQUB &86, &87, &89, &8B, &8D, &8E, &90, &92    \ assembly process
  EQUB &95, &96, &98, &9A, &9C, &9E, &A0, &A2
  EQUB &73, &75, &76, &77, &78, &79, &7A, &7C
  EQUB &7D, &7E, &80, &82, &83, &84, &86, &88
@@ -2020,8 +2020,8 @@
 .drawViewPitchHi
 
  EQUB &00, &00, &00, &00, &00, &00, &00, &00    \ These values are workspace
- EQUB &00, &00, &00, &00, &00, &00, &00, &00    \ noise and have no meaning
- EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00    \ noise left over from the
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00    \ assembly process
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
@@ -2046,8 +2046,8 @@
 .xPolygonPointHi
 
  EQUB &10, &10, &10, &10, &10, &10, &10, &10    \ These values are workspace
- EQUB &10, &10, &10, &10, &10, &10, &10, &10    \ noise and have no meaning
- EQUB &10, &10, &10, &10, &10, &10, &10, &10
+ EQUB &10, &10, &10, &10, &10, &10, &10, &10    \ noise left over from the
+ EQUB &10, &10, &10, &10, &10, &10, &10, &10    \ assembly process
  EQUB &10, &10, &10, &10, &10, &10, &10, &10
  EQUB &10, &10, &10, &10, &10, &10, &10, &10
  EQUB &10, &10, &10, &10, &10, &10, &10, &10
@@ -2078,8 +2078,8 @@
 .drawViewYawLo
 
  EQUB &3B, &C1, &48, &D6, &5A, &DD, &69, &EB    \ These values are workspace
- EQUB &6B, &F3, &71, &EE, &73, &ED, &67, &E7    \ noise and have no meaning
- EQUB &5E, &D3, &50, &C3, &35, &AE, &1D, &8A
+ EQUB &6B, &F3, &71, &EE, &73, &ED, &67, &E7    \ noise left over from the
+ EQUB &5E, &D3, &50, &C3, &35, &AE, &1D, &8A    \ assembly process
  EQUB &FF, &6A, &D5, &44, &AC, &12, &77, &E2
  EQUB &1D, &A4, &2B, &B0, &35, &B8, &3B, &BC
  EQUB &46, &C6, &44, &C2, &3E, &B9, &32, &AB
@@ -6964,7 +6964,8 @@
 .gkey2
 
  LDX gameKeys,Y         \ Set X to the internal key number for the Y-th key in
-                        \ the gameKeys table
+                        \ the gameKeys table, which contains the column and row
+                        \ for this key within the Commodore 64's keyboard matrix
 
  JSR ScanKeyboard       \ Scan the keyboard to see if this key is being pressed
 
@@ -32291,8 +32292,8 @@
 .tileVisibility
 
  EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF    \ These values are workspace
- EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF    \ noise and have no meaning
- EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF
+ EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF    \ noise left over from the
+ EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF    \ assembly process
  EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF
  EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF
  EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF
@@ -32987,8 +32988,8 @@
 .screenBufferRow8
 
  EQUB &FE, &FE, &FF, &FF, &FF, &FF, &FF, &FF    \ These values are workspace
- EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF    \ noise and have no meaning
- EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF
+ EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF    \ noise left over from the
+ EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF    \ assembly process
  EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
@@ -33365,8 +33366,8 @@
 .screenBufferRow9
 
  EQUB &FF, &FF, &FF, &FF, &FF, &7F, &FF, &FF    \ These values are workspace
- EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF    \ noise and have no meaning
- EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF
+ EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF    \ noise left over from the
+ EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF    \ assembly process
  EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
@@ -33572,8 +33573,8 @@
 .screenBufferRow10
 
  EQUB &FE, &FE, &FF, &FF, &FF, &FF, &FF, &FF    \ These values are workspace
- EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF    \ noise and have no meaning
- EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF
+ EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF    \ noise left over from the
+ EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF    \ assembly process
  EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
@@ -33787,8 +33788,8 @@
 .screenBufferRow11
 
  EQUB &FF, &FF, &FF, &FF, &FF, &7F, &FF, &FF    \ These values are workspace
- EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF    \ noise and have no meaning
- EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF
+ EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF    \ noise left over from the
+ EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF    \ assembly process
  EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
@@ -33993,8 +33994,8 @@
 .screenBufferRow12
 
  EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF    \ These values are workspace
- EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF    \ noise and have no meaning
- EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF
+ EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF    \ noise left over from the
+ EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF    \ assembly process
  EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
@@ -35178,8 +35179,8 @@
 .screenBufferRow13
 
  EQUB &FF, &FF, &FF, &FF, &FF, &7F, &FF, &FF    \ These values are workspace
- EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF    \ noise and have no meaning
- EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF
+ EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF    \ noise left over from the
+ EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF    \ assembly process
  EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
@@ -35394,8 +35395,8 @@
 .screenBufferRow14
 
  EQUB &FE, &FE, &FF, &FF, &FF, &FF, &FF, &FF    \ These values are workspace
- EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF    \ noise and have no meaning
- EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF
+ EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF    \ noise left over from the
+ EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF    \ assembly process
  EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
@@ -35610,8 +35611,8 @@
 .screenBufferRow15
 
  EQUB &FF, &FF, &FF, &FF, &FF, &7F, &FF, &FF    \ These values are workspace
- EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF    \ noise and have no meaning
- EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF
+ EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF    \ noise left over from the
+ EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF    \ assembly process
  EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
@@ -36720,8 +36721,8 @@
 .xPolygonPointLo
 
  EQUB &00, &00, &00, &00, &00, &00, &00, &00    \ These values are workspace
- EQUB &00, &00, &00, &00, &00, &00, &00, &00    \ noise and have no meaning
- EQUB &00, &00, &00, &00, &00, &00, &00, &00
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00    \ noise left over from the
+ EQUB &00, &00, &00, &00, &00, &00, &00, &00    \ assembly process
  EQUB &00, &00, &00, &00, &00, &00, &00, &00
  EQUB &FF, &FF, &FF, &FF, &FF, &7F, &FF, &FF
  EQUB &FF, &FF, &FF, &FF, &FF, &FF, &FF, &FF
@@ -36752,8 +36753,8 @@
 .drawViewYawHi
 
  EQUB &01, &01, &02, &02, &03, &03, &04, &04    \ These values are workspace
- EQUB &05, &05, &06, &06, &07, &07, &08, &08    \ noise and have no meaning
- EQUB &09, &09, &0A, &0A, &0B, &0B, &0C, &0C
+ EQUB &05, &05, &06, &06, &07, &07, &08, &08    \ noise left over from the
+ EQUB &09, &09, &0A, &0A, &0B, &0B, &0C, &0C    \ assembly process
  EQUB &0C, &0D, &0D, &0E, &0E, &0F, &0F, &0F
  EQUB &01, &01, &02, &02, &03, &03, &04, &04
  EQUB &05, &05, &06, &06, &07, &07, &08, &08
@@ -38877,11 +38878,11 @@
 .stripData
 
  EQUB &44, &58, &20, &45, &54, &45, &4D, &0D    \ These values are workspace
- EQUB &14, &3C, &05, &20, &0D, &14, &46, &23    \ noise and have no meaning
- EQUB &20, &20, &20, &20, &20, &20, &54, &59    \
- EQUB &41, &3A, &4A, &53, &52, &20, &45, &4D    \ They actually contain snippets
- EQUB &49, &52, &54, &45, &53, &54, &3A, &42    \ of the original source code
- EQUB &43, &43, &20, &6D, &65, &61, &32, &0D
+ EQUB &14, &3C, &05, &20, &0D, &14, &46, &23    \ noise left over from the
+ EQUB &20, &20, &20, &20, &20, &20, &54, &59    \ assembly process
+ EQUB &41, &3A, &4A, &53, &52, &20, &45, &4D    \
+ EQUB &49, &52, &54, &45, &53, &54, &3A, &42    \ They actually contain snippets
+ EQUB &43, &43, &20, &6D, &65, &61, &32, &0D    \ of the original source code
  EQUB &14, &50, &05, &20, &0D, &14, &5A, &1A
  EQUB &20, &20, &20, &20, &20, &20, &54, &59
 
@@ -38905,22 +38906,22 @@
 .tilesAtAltitude
 
  EQUB &41, &3A, &53, &54, &41, &20, &4D, &45    \ These values are workspace
- EQUB &41, &4E, &59, &2C, &58, &20, &0D, &14    \ noise and have no meaning
- EQUB &64, &05, &20, &0D, &14, &6E, &1C, &20    \
- EQUB &20, &20, &20, &20, &20, &4C, &44, &41    \ They actually contain snippets
- EQUB &23, &34, &3A, &53, &54, &41, &20, &4F    \ of the original source code
- EQUB &42, &54, &59, &50, &45, &2C, &59, &0D
+ EQUB &41, &4E, &59, &2C, &58, &20, &0D, &14    \ noise left over from the
+ EQUB &64, &05, &20, &0D, &14, &6E, &1C, &20    \ assembly process
+ EQUB &20, &20, &20, &20, &20, &4C, &44, &41    \
+ EQUB &23, &34, &3A, &53, &54, &41, &20, &4F    \ They actually contain snippets
+ EQUB &42, &54, &59, &50, &45, &2C, &59, &0D    \ of the original source code
  EQUB &14, &78, &23, &20, &20, &20, &20, &20
  EQUB &20, &4C, &44, &41, &23, &31, &30, &34
 
  EQUB &3A, &53, &54, &41, &20, &4F, &42, &48    \ These bytes appear to be
- EQUB &41, &4C, &46, &53, &49, &5A, &45, &4D    \ unused
- EQUB &49, &4E, &0D, &14, &82, &11, &20, &20    \
- EQUB &20, &20, &20, &20, &43, &4C, &43, &3A    \ These values are workspace
- EQUB &72, &74, &73, &0D, &14, &83, &05, &20    \ noise and have no meaning
- EQUB &0D, &14, &84, &21, &2E, &6D, &65, &61    \
- EQUB &32, &20, &49, &4E, &43, &20, &4D, &54    \ They actually contain snippets
- EQUB &52, &59, &43, &4E, &54, &2C, &58, &3A    \ of the original source code
+ EQUB &41, &4C, &46, &53, &49, &5A, &45, &4D    \ unused and contain workspace
+ EQUB &49, &4E, &0D, &14, &82, &11, &20, &20    \ noise left over from the
+ EQUB &20, &20, &20, &20, &43, &4C, &43, &3A    \ assembly process
+ EQUB &72, &74, &73, &0D, &14, &83, &05, &20    \
+ EQUB &0D, &14, &84, &21, &2E, &6D, &65, &61    \ They actually contain snippets
+ EQUB &32, &20, &49, &4E, &43, &20, &4D, &54    \ of the original source code
+ EQUB &52, &59, &43, &4E, &54, &2C, &58, &3A
  EQUB &4A, &4D, &50, &20, &45, &45, &58, &49
  EQUB &54, &0D, &14, &85, &05, &20, &0D, &14
  EQUB &8C, &05, &20, &0D, &14, &96, &26, &2E
@@ -38965,21 +38966,27 @@
 \ ******************************************************************************
 
  EQUB &AA, &14, &2E, &54, &41, &4B, &45, &20    \ These values are workspace
- EQUB &4C, &44, &58, &20, &50, &45, &52, &53    \ noise and have no meaning
+ EQUB &4C, &44, &58, &20, &50, &45, &52, &53    \ noise left over from the
+                                                \ assembly process
 
 .maxAltitude
 
  EQUB &4F, &4E, &0D, &14, &B4, &22, &20, &20    \ These values are workspace
- EQUB &20, &20, &20, &20, &43, &50, &58, &20    \ noise and have no meaning
- EQUB &50, &4C, &41, &59, &45, &52, &49, &4E    \
- EQUB &44, &45, &58, &3A, &42, &4E, &45, &20    \ They actually contain snippets
- EQUB &74, &61, &6B, &31, &0D, &14, &BE, &1D    \ of the original source code
- EQUB &20, &20, &20, &20, &20, &20, &4C, &44
+ EQUB &20, &20, &20, &20, &43, &50, &58, &20    \ noise left over from the
+ EQUB &50, &4C, &41, &59, &45, &52, &49, &4E    \ assembly process
+ EQUB &44, &45, &58, &3A, &42, &4E, &45, &20    \
+ EQUB &74, &61, &6B, &31, &0D, &14, &BE, &1D    \ They actually contain snippets
+ EQUB &20, &20, &20, &20, &20, &20, &4C, &44    \ of the original source code
  EQUB &41, &20, &45, &4E, &45, &52, &47, &59
  EQUB &3A, &42, &45, &51, &20, &74, &61, &6B
 
  EQUB &35, &0D, &14, &C8, &1E, &20, &20, &20    \ These bytes appear to be
- EQUB &20, &20, &20, &53, &45, &43, &3A, &53    \ unused
+ EQUB &20, &20, &20, &53, &45, &43, &3A, &53    \ unused and contain workspace
+                                                \ noise left over from the
+                                                \ assembly process
+                                                \
+                                                \ They actually contain snippets
+                                                \ of the original source code
 
 \ ******************************************************************************
 \
@@ -39014,11 +39021,11 @@
 .xTileMaxAltitude
 
  EQUB &42, &43, &23, &31, &3A, &53, &54, &41    \ These values are workspace
- EQUB &20, &45, &4E, &45, &52, &47, &59, &0D    \ noise and have no meaning
- EQUB &14, &D2, &12, &20, &20, &20, &20, &20    \
- EQUB &20, &4A, &53, &52, &20, &45, &44, &49    \ They actually contain snippets
- EQUB &53, &0D, &14, &DC, &18, &20, &20, &20    \ of the original source code
- EQUB &20, &20, &20, &4C, &44, &41, &23, &35
+ EQUB &20, &45, &4E, &45, &52, &47, &59, &0D    \ noise left over from the
+ EQUB &14, &D2, &12, &20, &20, &20, &20, &20    \ assembly process
+ EQUB &20, &4A, &53, &52, &20, &45, &44, &49    \
+ EQUB &53, &0D, &14, &DC, &18, &20, &20, &20    \ They actually contain snippets
+ EQUB &20, &20, &20, &4C, &44, &41, &23, &35    \ of the original source code
  EQUB &3A, &4A, &53, &52, &20, &56, &49, &50
  EQUB &4F, &0D, &14, &E6, &16, &20, &20, &20
 
@@ -39055,19 +39062,18 @@
 .zTileMaxAltitude
 
  EQUB &20, &20, &20, &53, &45, &43, &3A, &4A    \ These values are workspace
- EQUB &4D, &50, &20, &74, &61, &6B, &33, &0D    \ noise and have no meaning
- EQUB &14, &F0, &05, &20, &0D, &14, &FA, &05    \
- EQUB &20, &0D, &15, &04, &18, &2E, &74, &61    \ They actually contain snippets
- EQUB &6B, &31, &20, &54, &58, &41, &3A, &4A    \ of the original source code
- EQUB &53, &52, &20, &45, &4D, &49, &52, &50
+ EQUB &4D, &50, &20, &74, &61, &6B, &33, &0D    \ noise left over from the
+ EQUB &14, &F0, &05, &20, &0D, &14, &FA, &05    \ assembly process
+ EQUB &20, &0D, &15, &04, &18, &2E, &74, &61    \
+ EQUB &6B, &31, &20, &54, &58, &41, &3A, &4A    \ They actually contain snippets
+ EQUB &53, &52, &20, &45, &4D, &49, &52, &50    \ of the original source code
  EQUB &54, &0D, &15, &0E, &05, &20, &0D, &15
  EQUB &18, &1F, &20, &20, &20, &20, &20, &20
 
  EQUB &4C, &44, &41, &20, &4F, &42, &54, &59    \ These bytes appear to be
- EQUB &50, &45, &2C, &58, &3A, &42, &4E, &45    \ unused
- EQUB &20, &74, &61, &6B, &34, &0D, &15, &22    \
- EQUB &05, &20, &0D, &15, &2C, &1E, &20, &5C    \ These values are workspace
-                                                \ noise and have no meaning
+ EQUB &50, &45, &2C, &58, &3A, &42, &4E, &45    \ unused and contain workspace
+ EQUB &20, &74, &61, &6B, &34, &0D, &15, &22    \ noise left over from the
+ EQUB &05, &20, &0D, &15, &2C, &1E, &20, &5C    \ assembly process
                                                 \
                                                 \ They actually contain snippets
                                                 \ of the original source code
@@ -41845,11 +41851,11 @@
  EQUB &20, &43, &46, &4C, &53, &48, &0D, &12    \ of memory is reused
  EQUB &D4, &05, &20, &0D, &12, &DE, &0D, &2E    \
  EQUB &65, &74, &73, &36, &20, &72, &74, &73    \ These values are workspace
- EQUB &0D, &12, &E8, &05, &20, &0D, &12, &F2    \ noise and have no meaning
- EQUB &05, &20, &0D, &12, &FC, &05, &20, &0D    \
- EQUB &13, &06, &05, &20, &0D, &13, &10, &05    \ They actually contain snippets
- EQUB &20, &0D, &13, &1A, &05, &20, &0D, &13    \ of the original source code
- EQUB &24, &05, &20, &0D, &13, &2E, &2A, &2E
+ EQUB &0D, &12, &E8, &05, &20, &0D, &12, &F2    \ noise left over from the
+ EQUB &05, &20, &0D, &12, &FC, &05, &20, &0D    \ assembly process
+ EQUB &13, &06, &05, &20, &0D, &13, &10, &05    \
+ EQUB &20, &0D, &13, &1A, &05, &20, &0D, &13    \ They actually contain snippets
+ EQUB &24, &05, &20, &0D, &13, &2E, &2A, &2E    \ of the original source code
  EQUB &4D, &49, &4E, &49, &20, &4C, &44, &41
  EQUB &23, &31, &32, &38, &3A, &53, &54, &41
  EQUB &20, &4D, &45, &41, &4E, &59, &2C, &58
