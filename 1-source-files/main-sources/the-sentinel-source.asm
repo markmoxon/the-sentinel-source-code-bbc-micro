@@ -40404,15 +40404,15 @@
 \       Type: Subroutine
 \   Category: Graphics
 \    Summary: Set the logical colours for each of the four physical colours in
-\             screen mode 5
+\             the screen mode
 \  Deep dive: Colours and palettes
 \
 \ ------------------------------------------------------------------------------
 \
 \ Arguments:
 \
-\   A                   Defines how the four physical colours in the mode 5
-\                       palette are set:
+\   A                   Defines how the four physical colours in the palette are
+\                       set:
 \
 \                         * If bit 7 is clear then bits 0-6 contain the physical
 \                           colour to set for all four logical colours (so the
