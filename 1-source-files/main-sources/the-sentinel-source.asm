@@ -3142,7 +3142,10 @@
 
 .irq1Address
 
- EQUW &DC93             \ This value is workspace noise and has no meaning
+ EQUW &DC93             \ This is the address of the default IRQ1 handler in the
+                        \ BBC Micro MOS, though this value gets overwritten by
+                        \ the current value of IRQ1V in the ConfigureMachine
+                        \ routine
 
 \ ******************************************************************************
 \
@@ -16976,9 +16979,9 @@
                             \ number X within the byte and ending at the right
                             \ end of the pixel byte
                             \
-                            \ The original value of edgePixelsLeft+&3C is just
-                            \ workspace noise and has no meaning, it just sets
-                            \ the high byte to HI(edgePixelsLeft)
+                            \ The low byte of the original edgePixelsLeft+&3C
+                            \ operand is just workspace noise left over from the
+                            \ assembly
 
  AND leftPixels,X       \ Clear all the pixels to the right of the right edge
  STA T                  \ and store the result in T, so this contains the pixel
@@ -17124,9 +17127,9 @@
                             \ end of the pixel byte and ending at pixel number X
                             \ within the byte
                             \
-                            \ The original value of edgePixelsRight+&3C is just
-                            \ workspace noise and has no meaning, it just sets
-                            \ the high byte to HI(edgePixelsRight)
+                            \ The low byte of the original edgePixelsRight+&3C
+                            \ operand is just workspace noise left over from the
+                            \ assembly
 
  STA (R),Y              \ Poke the pixel byte containing the right edge into
                         \ screen memory, so we have now drawn the right edge of
@@ -17192,9 +17195,9 @@
                             \ number X within the byte and ending at the right
                             \ end of the pixel byte
                             \
-                            \ The original value of edgePixelsLeft+&3C is just
-                            \ workspace noise and has no meaning, it just sets
-                            \ the high byte to HI(edgePixelsLeft)
+                            \ The low byte of the original edgePixelsLeft+&3C
+                            \ operand is just workspace noise left over from the
+                            \ assembly
 
  STA (R),Y              \ Poke the pixel byte containing the left edge into
                         \ screen memory, so we have now drawn the left edge of
@@ -24665,8 +24668,8 @@
                         \ of the current position along the edge we are tracing
                         \
                         \ The original value of xPolygonRight+&9F is just
-                        \ workspace noise and has no meaning, as it is modified
-                        \ before we get here
+                        \ workspace noise left over from the assembly, and it is
+                        \ modified before we get here
 
  DEC tred13+1           \ Decrement the low byte of the address in the
                         \ instruction above so that it points to the table
@@ -24923,8 +24926,8 @@
                         \ of the current position along the edge we are tracing
                         \
                         \ The original value of xPolygonRight+&9E is just
-                        \ workspace noise and has no meaning, as it is modified
-                        \ before we get here
+                        \ workspace noise left over from the assembly, and it is
+                        \ modified before we get here
 
 .tred25
 
@@ -33131,8 +33134,8 @@
 
 .sightsByteAddrLo
 
- EQUB &00, &00          \ These values are workspace noise and have no meaning
- EQUB &00, &00
+ EQUB &00, &00          \ These values are workspace noise left over from the
+ EQUB &00, &00          \ assembly process
  EQUB &00, &FF
  EQUB &FF, &FF
  EQUB &FF, &FF
@@ -37363,7 +37366,8 @@
 
 .yStoreHypotenuse
 
- EQUB 65                \ This value is workspace noise and has no meaning
+ EQUB 65                \ This value is workspace noise left over from the
+                        \ assembly process
 
 \ ******************************************************************************
 \
